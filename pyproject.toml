@@ -39,3 +39,6 @@ ignore = ["D105", "D107"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
+
+[tool.ruff.lint.isort]
+known-first-party = ["l1indep", "run_poc_tecator", "run_poc_engel"]

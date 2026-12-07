@@ -1,0 +1,10 @@
+experiment,case,kind,n,test,reps,n_permutations,rejection_rate,median_p_value
+engel_controls,E1 : dépense ~ revenu,shuffled,232,Pearson,200,199,0.055,0.5307160169554188
+engel_controls,E1 : dépense ~ revenu,shuffled,232,Spearman,200,199,0.025,0.5078108227597702
+engel_controls,E1 : dépense ~ revenu,shuffled,232,dCov,200,199,0.045,0.485
+engel_controls,E1 : dépense ~ revenu,shuffled,232,HSIC,200,199,0.05,0.545
+engel_controls,E1 : dépense ~ revenu,shuffled,232,HHG,200,199,0.055,0.5725
+engel_controls,E1 : dépense ~ revenu,shuffled,232,L1-histogramme,200,199,0.01,0.897009091724608
+engel_controls,E1 : dépense ~ revenu,shuffled,232,L1-histogramme-permutation,200,199,0.055,0.5025
+engel_controls,E1 : dépense ~ revenu,shuffled,232,L1-asymptotique,200,199,0.005,0.7993719304271298
+engel_controls,E1 : dépense ~ revenu,shuffled,232,L1-permutation,200,199,0.055,0.5525

@@ -46,3 +46,23 @@ pas. Des observations répétées ne sont pas des tirages indépendants, et un
 test qui compare des densités locales y réagit. La preuve de concept
 travaille donc sur les 178 triplets distincts (première ligne de chaque
 groupe) ; les fichiers eux-mêmes sont laissés tels quels.
+
+# Données d'Engel
+
+`engel.csv` : revenu annuel et dépense alimentaire annuelle (en francs
+belges) de 235 ménages ouvriers belges, relevés par Ernst Engel en 1857
+(colonnes `income`, `foodexp`).
+
+## Origine
+
+Jeu de données utilisé par Koenker et Bassett (1982, « Robust tests for
+heteroscedasticity based on regression quantiles », Econometrica 50,
+43-61) et distribué avec le paquet R `quantreg`. Le fichier a été extrait
+du paquet Python `statsmodels` (`statsmodels.datasets.engel`), qui le
+déclare dans le domaine public.
+
+## Lignes répétées
+
+Trois lignes répètent une ligne précédente (un ménage figure trois fois,
+un autre deux fois). La preuve de concept travaille sur les 232 lignes
+distinctes ; le fichier est laissé tel quel.

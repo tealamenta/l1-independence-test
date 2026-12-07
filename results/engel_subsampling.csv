@@ -1,0 +1,136 @@
+experiment,case,kind,n,test,reps,n_permutations,rejection_rate,median_p_value
+engel_subsampling,E1 : dépense ~ revenu,subsample,40,Pearson,200,199,0.0,0.9999999999999968
+engel_subsampling,E1 : dépense ~ revenu,subsample,40,Spearman,200,199,0.245,0.4344488440827682
+engel_subsampling,E1 : dépense ~ revenu,subsample,40,dCov,200,199,0.705,0.02
+engel_subsampling,E1 : dépense ~ revenu,subsample,40,HSIC,200,199,0.81,0.0125
+engel_subsampling,E1 : dépense ~ revenu,subsample,40,HHG,200,199,0.88,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,40,L1-histogramme,200,199,0.105,0.5193571705882323
+engel_subsampling,E1 : dépense ~ revenu,subsample,40,L1-histogramme-permutation,200,199,0.32,0.14250000000000002
+engel_subsampling,E1 : dépense ~ revenu,subsample,40,L1-asymptotique,200,199,0.39,0.12193252986791905
+engel_subsampling,E1 : dépense ~ revenu,subsample,40,L1-permutation,200,199,0.585,0.03
+engel_subsampling,E1 : dépense ~ revenu,subsample,60,Pearson,200,199,0.0,0.999999999999996
+engel_subsampling,E1 : dépense ~ revenu,subsample,60,Spearman,200,199,0.295,0.2836097179108338
+engel_subsampling,E1 : dépense ~ revenu,subsample,60,dCov,200,199,0.915,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,60,HSIC,200,199,0.935,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,60,HHG,200,199,0.97,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,60,L1-histogramme,200,199,0.215,0.24130161552568247
+engel_subsampling,E1 : dépense ~ revenu,subsample,60,L1-histogramme-permutation,200,199,0.53,0.04
+engel_subsampling,E1 : dépense ~ revenu,subsample,60,L1-asymptotique,200,199,0.63,0.01926543110869163
+engel_subsampling,E1 : dépense ~ revenu,subsample,60,L1-permutation,200,199,0.785,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,80,Pearson,200,199,0.0,0.9999999999999953
+engel_subsampling,E1 : dépense ~ revenu,subsample,80,Spearman,200,199,0.475,0.07537907420391665
+engel_subsampling,E1 : dépense ~ revenu,subsample,80,dCov,200,199,0.985,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,80,HSIC,200,199,0.99,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,80,HHG,200,199,1.0,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,80,L1-histogramme,200,199,0.295,0.1558748123291831
+engel_subsampling,E1 : dépense ~ revenu,subsample,80,L1-histogramme-permutation,200,199,0.6,0.025
+engel_subsampling,E1 : dépense ~ revenu,subsample,80,L1-asymptotique,200,199,0.75,0.004852661736887242
+engel_subsampling,E1 : dépense ~ revenu,subsample,80,L1-permutation,200,199,0.895,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,100,Pearson,200,199,0.0,0.9999999999999948
+engel_subsampling,E1 : dépense ~ revenu,subsample,100,Spearman,200,199,0.505,0.0443114695228781
+engel_subsampling,E1 : dépense ~ revenu,subsample,100,dCov,200,199,1.0,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,100,HSIC,200,199,1.0,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,100,HHG,200,199,1.0,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,100,L1-histogramme,200,199,0.465,0.07720884863725776
+engel_subsampling,E1 : dépense ~ revenu,subsample,100,L1-histogramme-permutation,200,199,0.79,0.01
+engel_subsampling,E1 : dépense ~ revenu,subsample,100,L1-asymptotique,200,199,0.875,0.0004370349232578199
+engel_subsampling,E1 : dépense ~ revenu,subsample,100,L1-permutation,200,199,0.975,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,150,Pearson,200,199,0.0,0.9999999999999947
+engel_subsampling,E1 : dépense ~ revenu,subsample,150,Spearman,200,199,0.74,0.00016469102417539748
+engel_subsampling,E1 : dépense ~ revenu,subsample,150,dCov,200,199,1.0,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,150,HSIC,200,199,1.0,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,150,HHG,200,199,1.0,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,150,L1-histogramme,200,199,0.83,0.008382757806066243
+engel_subsampling,E1 : dépense ~ revenu,subsample,150,L1-histogramme-permutation,200,199,0.985,0.005
+engel_subsampling,E1 : dépense ~ revenu,subsample,150,L1-asymptotique,200,199,0.995,3.09541626568086e-07
+engel_subsampling,E1 : dépense ~ revenu,subsample,150,L1-permutation,200,199,0.995,0.005
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,40,Pearson,200,199,0.0,0.9999999999999946
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,40,Spearman,200,199,0.0,0.8114922975279311
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,40,dCov,200,199,0.005,0.615
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,40,HSIC,200,199,0.065,0.47
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,40,HHG,200,199,0.095,0.49
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,40,L1-histogramme,200,199,0.0,0.8638363305454246
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,40,L1-histogramme-permutation,200,199,0.055,0.535
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,40,L1-asymptotique,200,199,0.01,0.4992856054961457
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,40,L1-permutation,200,199,0.065,0.4625
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,60,Pearson,200,199,0.0,0.9999999999999932
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,60,Spearman,200,199,0.0,0.7780970171931623
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,60,dCov,200,199,0.015,0.5275000000000001
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,60,HSIC,200,199,0.07,0.45
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,60,HHG,200,199,0.11,0.455
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,60,L1-histogramme,200,199,0.0,0.9249962130400943
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,60,L1-histogramme-permutation,200,199,0.055,0.5625
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,60,L1-asymptotique,200,199,0.015,0.5381412110331649
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,60,L1-permutation,200,199,0.05,0.485
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,80,Pearson,200,199,0.0,0.9999999999999938
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,80,Spearman,200,199,0.0,0.7378206057669163
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,80,dCov,200,199,0.01,0.4675
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,80,HSIC,200,199,0.085,0.38
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,80,HHG,200,199,0.135,0.32
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,80,L1-histogramme,200,199,0.0,0.9435198442791517
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,80,L1-histogramme-permutation,200,199,0.025,0.57
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,80,L1-asymptotique,200,199,0.01,0.5037789093488081
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,80,L1-permutation,200,199,0.035,0.455
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,100,Pearson,200,199,0.0,0.999999999999993
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,100,Spearman,200,199,0.0,0.6556569900023234
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,100,dCov,200,199,0.04,0.455
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,100,HSIC,200,199,0.1,0.355
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,100,HHG,200,199,0.165,0.2925
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,100,L1-histogramme,200,199,0.0,0.9408459601185735
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,100,L1-histogramme-permutation,200,199,0.03,0.6225
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,100,L1-asymptotique,200,199,0.015,0.5482759228252784
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,100,L1-permutation,200,199,0.04,0.475
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,150,Pearson,200,199,0.0,0.9999999999999913
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,150,Spearman,200,199,0.0,0.5109281658480459
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,150,dCov,200,199,0.035,0.3
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,150,HSIC,200,199,0.11,0.2425
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,150,HHG,200,199,0.325,0.14250000000000002
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,150,L1-histogramme,200,199,0.0,0.9333189783839243
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,150,L1-histogramme-permutation,200,199,0.02,0.565
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,150,L1-asymptotique,200,199,0.0,0.49109059839607594
+engel_subsampling,E2 : log dépense ~ log revenu,subsample,150,L1-permutation,200,199,0.035,0.38
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,40,Pearson,200,199,0.0,0.9999999999999989
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,40,Spearman,200,199,0.0,0.8280344311692485
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,40,dCov,200,199,0.005,0.6924999999999999
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,40,HSIC,200,199,0.055,0.5874999999999999
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,40,HHG,200,199,0.065,0.6174999999999999
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,40,L1-histogramme,200,199,0.005,0.9130871441883013
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,40,L1-histogramme-permutation,200,199,0.03,0.64
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,40,L1-asymptotique,200,199,0.025,0.5812890511840756
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,40,L1-permutation,200,199,0.06,0.5725
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,60,Pearson,200,199,0.0,0.9999999999999973
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,60,Spearman,200,199,0.0,0.8227411150167174
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,60,dCov,200,199,0.0,0.6825000000000001
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,60,HSIC,200,199,0.03,0.5075000000000001
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,60,HHG,200,199,0.035,0.535
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,60,L1-histogramme,200,199,0.0,0.9249962130400944
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,60,L1-histogramme-permutation,200,199,0.025,0.6025
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,60,L1-asymptotique,200,199,0.025,0.5373328932684297
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,60,L1-permutation,200,199,0.065,0.4625
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,80,Pearson,200,199,0.0,0.9999999999999984
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,80,Spearman,200,199,0.0,0.8080536493323585
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,80,dCov,200,199,0.0,0.69
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,80,HSIC,200,199,0.02,0.5575000000000001
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,80,HHG,200,199,0.025,0.5825
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,80,L1-histogramme,200,199,0.0,0.9747654848694361
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,80,L1-histogramme-permutation,200,199,0.01,0.6625000000000001
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,80,L1-asymptotique,200,199,0.01,0.5484157424972966
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,80,L1-permutation,200,199,0.04,0.475
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,100,Pearson,200,199,0.0,0.9999999999999982
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,100,Spearman,200,199,0.0,0.8042445853772453
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,100,dCov,200,199,0.0,0.7124999999999999
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,100,HSIC,200,199,0.035,0.585
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,100,HHG,200,199,0.05,0.5625
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,100,L1-histogramme,200,199,0.0,0.9500006118252643
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,100,L1-histogramme-permutation,200,199,0.015,0.665
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,100,L1-asymptotique,200,199,0.005,0.5684693411026609
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,100,L1-permutation,200,199,0.04,0.5075000000000001
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,150,Pearson,200,199,0.0,0.9999999999999957
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,150,Spearman,200,199,0.0,0.786264288687649
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,150,dCov,200,199,0.0,0.69
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,150,HSIC,200,199,0.03,0.5125
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,150,HHG,200,199,0.035,0.5275000000000001
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,150,L1-histogramme,200,199,0.0,0.9719352972192471
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,150,L1-histogramme-permutation,200,199,0.005,0.725
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,150,L1-asymptotique,200,199,0.005,0.5328428420643695
+engel_subsampling,E4 : part de l'alimentation ~ log revenu,subsample,150,L1-permutation,200,199,0.04,0.4325

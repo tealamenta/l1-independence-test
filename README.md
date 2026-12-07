@@ -43,12 +43,13 @@ src/l1indep/
   bandwidth.py     annexe : critère leave-one-out du preprint de 2021
   models.py        modèles de simulation : Section 6, exemples de Heller et al., cas vectoriels
   competitors.py   tests de référence : distance covariance, HSIC, HHG, L1 sur histogramme (2010)
-tests/             81 tests (formules, intégration exacte, invariances, niveau)
+tests/             84 tests (formules, intégration exacte, invariances, niveau)
 scripts/           étude de Monte-Carlo et preuve de concept sur données réelles
 results/           résultats CSV
-data/              jeu de données Tecator (avec sa note de permission)
+data/              jeux de données Tecator (avec sa note de permission) et Engel
 notebooks/demo.ipynb          démonstration et lecture de l'étude de Monte-Carlo
 notebooks/poc_tecator.ipynb   preuve de concept : valider un modèle avec le test L1
+notebooks/poc_engel.ipynb     seconde preuve de concept, sur les données d'Engel
 docs/IMPLEMENTATION_NOTES.md   formules → code, et choix sur les points non précisés
 ```
 
@@ -266,6 +267,30 @@ avec leur règle asymptotique :
 Limites : un seul jeu de données, des teneurs arrondies (ex æquo). Le
 détail et les réserves sont dans `notebooks/poc_tecator.ipynb`.
 
+### Second jeu de données : Engel (1857)
+
+Revenu et dépense alimentaire de 232 ménages belges, l'exemple classique
+d'hétéroscédasticité. p-valeurs sur l'échantillon complet :
+
+| Modèle testé | dCov | HSIC | HHG | L1 histogramme (2010) | L1 noyau (article) | L1 noyau, permutation |
+|---|---|---|---|---|---|---|
+| E1 : dépense ~ revenu | 0,001 | 0,001 | 0,001 | < 0,001 | < 0,001 | 0,001 |
+| E2 : log dépense ~ log revenu | 0,155 | 0,123 | 0,040 | 0,965 | 0,496 | 0,362 |
+| E4 : part de l'alimentation ~ log revenu | 0,618 | 0,423 | 0,435 | 0,993 | 0,552 | 0,383 |
+
+* Le test L1 rejette le modèle en niveaux (`T_n = 7,0`) et accepte les
+  modèles transformés, comme les autres tests ; seul HHG rejette de peu
+  le modèle log-log.
+* **Sur ce défaut, global, le test L1 n'est pas le plus sensible** : avec
+  40 ménages, HHG le détecte dans 88 % des cas, HSIC 81 %, la distance
+  covariance 70,5 %, le test L1 58,5 % (permutation) et 39 % (règle
+  asymptotique). L'écart disparaît vers 150 ménages.
+* Les deux jeux de données disent la même chose que les simulations : le
+  test L1 est en avance sur les dépendances locales ou oscillantes et sur
+  les blocs vectoriels, en retard sur les dépendances globales.
+
+Détail dans `notebooks/poc_engel.ipynb`.
+
 ## Reproduire
 
 ```bash
@@ -276,6 +301,7 @@ python scripts/run_simulations.py --workers 4      # étude complète
 python scripts/run_simulations.py --only table1    # une seule expérience
 python scripts/run_simulations.py --quick --out /tmp/essai   # essai rapide
 python scripts/run_poc_tecator.py --workers 4      # preuve de concept (Tecator)
+python scripts/run_poc_engel.py --workers 4        # seconde preuve de concept (Engel)
 ```
 
 L'étude complète demande environ 2 heures de calcul cumulé (53 minutes sur
