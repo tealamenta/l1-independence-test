@@ -33,4 +33,16 @@ contrôle et de test, sans les 25 échantillons d'extrapolation.
 > permission note is attached.
 
 Les teneurs sont arrondies au dixième de point : il y a donc des ex æquo
-(128, 145 et 83 valeurs distinctes pour l'eau, le gras et les protéines).
+(127, 145 et 83 valeurs distinctes pour l'eau, le gras et les protéines).
+
+## Échantillons répétés
+
+Sur les 215 lignes, 37 reprennent exactement le triplet (eau, gras,
+protéines) d'une ligne précédente, dont 22 avec un spectre identique : le
+même échantillon de viande figure plusieurs fois (33 groupes, jusqu'à 4
+lignes, répartis entre les ensembles d'apprentissage, de contrôle et de
+test). Ce constat est fait sur les fichiers ; la notice d'origine n'en parle
+pas. Des observations répétées ne sont pas des tirages indépendants, et un
+test qui compare des densités locales y réagit. La preuve de concept
+travaille donc sur les 178 triplets distincts (première ligne de chaque
+groupe) ; les fichiers eux-mêmes sont laissés tels quels.

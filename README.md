@@ -43,7 +43,7 @@ src/l1indep/
   bandwidth.py     annexe : critère leave-one-out du preprint de 2021
   models.py        modèles de simulation : Section 6, exemples de Heller et al., cas vectoriels
   competitors.py   tests de référence : distance covariance, HSIC, HHG, L1 sur histogramme (2010)
-tests/             80 tests (formules, intégration exacte, invariances, niveau)
+tests/             81 tests (formules, intégration exacte, invariances, niveau)
 scripts/           étude de Monte-Carlo et preuve de concept sur données réelles
 results/           résultats CSV
 data/              jeu de données Tecator (avec sa note de permission)
@@ -221,45 +221,50 @@ Le détail est dans `notebooks/demo.ipynb`.
 
 ## Preuve de concept sur données réelles
 
-Jeu de données Tecator (215 échantillons de viande : teneurs en eau, gras,
+Jeu de données Tecator (échantillons de viande : teneurs en eau, gras,
 protéines et spectre d'absorbance). Un modèle de régression est adéquat si
 ses résidus sont indépendants des covariables ; pour un modèle linéaire, la
 corrélation de Pearson vaut zéro par construction et ne peut rien dire.
 
-p-valeurs sur l'échantillon complet (n = 215, 999 permutations). « L1
+Le fichier a 215 lignes, dont 37 répètent un échantillon déjà présent.
+L'analyse porte sur les 178 échantillons distincts.
+
+p-valeurs sur l'échantillon complet (n = 178, 999 permutations). « L1
 histogramme » est le test L1 antérieur de Gretton et Györfi (2010), avec 4
 intervalles par coordonnée ; « L1 noyau » celui de l'article ; tous deux
 avec leur règle asymptotique :
 
 | Modèle testé | Pearson | Spearman | dCov | HSIC | HHG | L1 histogramme (2010) | L1 noyau (article) | L1 noyau, permutation |
 |---|---|---|---|---|---|---|---|---|
-| M1 : protéines ~ gras (résidus contre gras) | 1,000 | 0,302 | 0,049 | 0,004 | 0,001 | 0,317 | < 0,001 | 0,001 |
-| M3 : eau / (100 − gras) constant | 0,559 | 0,715 | 0,218 | 0,198 | 0,003 | 0,974 | < 0,001 | 0,001 |
+| M1 : protéines ~ gras (résidus contre gras) | 1,000 | 0,523 | 0,270 | 0,064 | 0,008 | 0,895 | 0,061 | 0,026 |
+| M3 : eau / (100 − gras) constant | 0,401 | 0,619 | 0,479 | 0,728 | 0,162 | 0,954 | 0,301 | 0,196 |
 | M4 : gras ~ 5 composantes du spectre | 1,000 | < 0,001 | 0,001 | 0,001 | 0,001 | < 0,001 | < 0,001 | 0,001 |
 
 ![Fréquence de rejet par sous-échantillonnage](figures/poc_subsampling.png)
 
-* Le test L1 de l'article détecte des défauts de modèle invisibles pour la
-  corrélation, et, sur M3, manqués aussi par la distance covariance et
-  HSIC ; seul HHG fait jeu égal.
-* **Il fait mieux que le test L1 sur histogramme de 2010, et sans réglage
-  à trouver.** Le résultat de l'ancien test dépend fortement du nombre
-  d'intervalles, sans régularité (M3 est détecté avec 3 ou 6 intervalles,
-  pas avec 4 ni 8). Même à son meilleur découpage, choisi après coup, il
-  détecte le défaut dans 40 à 46 % des sous-échantillons de taille 150 avec
-  sa règle de 2010 (81 à 88 % par permutation), contre 98 à 100 % pour le
-  test à noyau.
-* La règle asymptotique donne une p-valeur en quelques millisecondes, sans
-  rééchantillonnage (HHG : 8 secondes avec 999 permutations) ; elle est en
-  contrepartie moins sensible que la version par permutation.
-* Contrôles négatifs (résidus mélangés, modèle bien spécifié) : 2,5 à 4,5 %
-  de rejets pour le test L1, au niveau nominal de 5 %.
-* Bloc vectoriel (résidus contre deux composantes du spectre) : rejet dans
-  100 % des sous-échantillons de taille 100.
+* **Un modèle est accepté** : M3 (la partie non grasse a une teneur en eau
+  constante) n'est rejeté par aucun test. Sur des sous-échantillons, le
+  test L1 le rejette dans 0 à 2,5 % des cas (4,5 à 7 % par permutation).
+* **Les modèles spectraux sont rejetés nettement** (M4 : `T_n = 8,1`), ce
+  que Pearson ne peut pas voir.
+* **Sur M1, HHG est plus sensible que le test L1** : il détecte la
+  dispersion non homogène des résidus dans 95,5 % des sous-échantillons de
+  taille 150, contre 48,5 % pour le test L1 par permutation et 23 % avec
+  sa règle asymptotique. La distance covariance ne la détecte jamais.
+* **Bloc vectoriel** (résidus de M4 contre deux composantes du spectre) :
+  le test L1 est le meilleur, 100 % de rejets sur des sous-échantillons de
+  taille 100 (HHG et HSIC : 87,5 %).
+* La règle asymptotique donne une p-valeur en 5 millisecondes, sans
+  rééchantillonnage (HHG : 5 secondes avec 999 permutations) ; elle est
+  prudente (1 à 1,5 % de rejets dans les contrôles négatifs).
+* **Les tests locaux sont sensibles aux observations répétées.** Sur les
+  215 lignes, le test L1 et HHG rejettent M3 (`T_n` passe de 0,5 à 4,5) ;
+  la distance covariance et HSIC bougent peu. Une première version de
+  cette étude gardait les lignes répétées et concluait à tort au rejet de
+  M3.
 
-Limites : un seul jeu de données, des teneurs arrondies (ex æquo), et aucun
-des modèles essayés n'est accepté. Le détail et les réserves sont dans
-`notebooks/poc_tecator.ipynb`.
+Limites : un seul jeu de données, des teneurs arrondies (ex æquo). Le
+détail et les réserves sont dans `notebooks/poc_tecator.ipynb`.
 
 ## Reproduire
 

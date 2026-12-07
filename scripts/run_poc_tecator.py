@@ -1,7 +1,8 @@
 """Proof of concept on real data: the L1 test as a model-validation tool.
 
-Data: Tecator (215 meat samples; water, fat and protein contents and a
-near-infrared absorbance spectrum), see ``data/README.md``.
+Data: Tecator (meat samples; water, fat and protein contents and a
+near-infrared absorbance spectrum), see ``data/README.md``.  The 215 rows
+hold 178 distinct samples; repeated rows are removed (``load_tecator``).
 
 A regression model is adequate when its residuals are independent of the
 covariates.  For a least-squares linear model, the Pearson correlation
@@ -11,19 +12,21 @@ general test of independence is needed.  The script compares the L1 test
 Spearman, distance covariance, HSIC, HHG and the earlier partition-based
 L1 test of Gretton and Gyorfi (2010).
 
-Writes four CSV files in ``results/``:
+Writes six CSV files in ``results/``:
 
 * ``poc_models.csv``       p-values of every test on the full sample, for
                            the raw variables and for several models;
 * ``poc_subsampling.csv``  rejection frequency on random subsamples of
                            size n (the model is refitted on each one);
-* ``poc_controls.csv``     negative controls at n = 215: residuals
+* ``poc_controls.csv``     negative controls at n = 178: residuals
                            shuffled, and a well-specified model simulated
                            on the real covariate;
 * ``poc_vectors.csv``      residuals against two principal components of
                            the spectrum at once, ``dims = (2, 1)``;
 * ``poc_histogram_bins.csv``  the 2010 L1 test with 2 to 8 bins per
-                           coordinate, to compare it at its best.
+                           coordinate, to compare it at its best;
+* ``poc_duplicates.csv``   the same models on the 215 rows, repeated
+                           samples included.
 
 Usage::
 
@@ -51,18 +54,30 @@ from l1indep.competitors import (
 )
 
 ALPHA = 0.05
+#: Rows of the data set, and rows left once repeated samples are removed.
+N_ALL, N_UNIQUE = 215, 178
 DATA = Path(__file__).resolve().parents[1] / "data"
 
 
-def load_tecator() -> dict[str, np.ndarray]:
-    """Return the contents and the principal components of the spectra."""
+def load_tecator(deduplicate: bool = True) -> dict[str, np.ndarray]:
+    """Return the three contents and the spectra.
+
+    Of the 215 rows, 37 repeat the (water, fat, protein) triple of an
+    earlier row, 22 of them with the same spectrum: the same meat sample
+    appears several times.  Repeated observations are not independent
+    draws, and a test that compares local densities reacts to them, so by
+    default only the first row of each triple is kept (178 rows).
+    """
     contents = pd.read_csv(DATA / "tecator_endpoints.csv")
     spectra = pd.read_csv(DATA / "tecator_absorbance.csv").to_numpy()
+    keep = np.ones(len(contents), dtype=bool)
+    if deduplicate:
+        keep = ~contents.duplicated().to_numpy()
     return {
-        "water": contents["water"].to_numpy(),
-        "fat": contents["fat"].to_numpy(),
-        "protein": contents["protein"].to_numpy(),
-        "spectra": spectra,
+        "water": contents["water"].to_numpy()[keep],
+        "fat": contents["fat"].to_numpy()[keep],
+        "protein": contents["protein"].to_numpy()[keep],
+        "spectra": spectra[keep],
     }
 
 
@@ -231,12 +246,12 @@ def run_task(task: dict) -> list[dict]:
     """Run one block of replications and return one row per test."""
     rng = np.random.default_rng(task["seed"])
     rng_hist = np.random.default_rng([task["seed"], 1])
-    data = load_tecator()
+    data = load_tecator(deduplicate=task["kind"] != "with-duplicates")
     n_all = len(data["fat"])
     case = CASES[task["case"]]
     pvalues = []
     for _ in range(task["reps"]):
-        if task["kind"] == "full":
+        if task["kind"] in ("full", "with-duplicates"):
             x, y = case(data)
         elif task["kind"] == "subsample":
             index = rng.choice(n_all, size=task["n"], replace=False)
@@ -294,6 +309,9 @@ def build_tasks(scale: float, n_perm: int) -> list[dict]:
     def reps(base: int) -> int:
         return max(4, int(base * scale))
 
+    def single(kind: str) -> bool:
+        return kind in ("full", "with-duplicates")
+
     tasks = []
 
     def add(experiment, case, kind, n, base, perm=n_perm):
@@ -303,22 +321,22 @@ def build_tasks(scale: float, n_perm: int) -> list[dict]:
                 "case": case,
                 "kind": kind,
                 "n": n,
-                "reps": 1 if kind == "full" else reps(base),
+                "reps": 1 if single(kind) else reps(base),
                 "n_perm": perm,
             }
         )
 
     two_dim = [name for name in CASES if not name.startswith("V1")]
     for case in two_dim:
-        add("poc_models", case, "full", 215, 1, max(n_perm, 999))
+        add("poc_models", case, "full", N_UNIQUE, 1, max(n_perm, 999))
 
     for case in ("M1 : protéines ~ gras", "M3 : eau / (100 - gras) constant"):
         for n in (40, 60, 80, 100, 150):
             add("poc_subsampling", case, "subsample", n, 200)
 
     control = "M1 : protéines ~ gras"
-    add("poc_controls", control, "shuffled", 215, 200)
-    add("poc_controls", control, "well-specified", 215, 200)
+    add("poc_controls", control, "shuffled", N_UNIQUE, 200)
+    add("poc_controls", control, "well-specified", N_UNIQUE, 200)
 
     vector = "V1 : gras ~ 5 composantes, contre (CP1, CP2)"
     add("poc_vectors", vector, "subsample", 100, 40, 99)
@@ -327,9 +345,14 @@ def build_tasks(scale: float, n_perm: int) -> list[dict]:
     # The 2010 test with other partitions (these tasks come last, so the
     # seeds of the tasks above do not change).
     for case in ("M1 : protéines ~ gras", "M3 : eau / (100 - gras) constant"):
-        add("poc_histogram_bins", case, "full", 215, 1, max(n_perm, 999))
+        add("poc_histogram_bins", case, "full", N_UNIQUE, 1, max(n_perm, 999))
         for n in (100, 150):
             add("poc_histogram_bins", case, "subsample", n, 200)
+
+    # The same models on the 215 rows, repeated samples included.
+    for case in two_dim:
+        kind = "with-duplicates"
+        add("poc_duplicates", case, kind, N_ALL, 1, max(n_perm, 999))
 
     seeds = np.random.SeedSequence(20261207).spawn(len(tasks))
     for task, seed in zip(tasks, seeds, strict=True):

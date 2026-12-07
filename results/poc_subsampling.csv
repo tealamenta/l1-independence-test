@@ -1,91 +1,91 @@
 experiment,case,kind,n,test,reps,n_permutations,rejection_rate,median_p_value,seconds_per_test
-poc_subsampling,M1 : protéines ~ gras,subsample,40,Pearson,200,199,0.0,0.9999999999999957,0.00047841949999849476
-poc_subsampling,M1 : protéines ~ gras,subsample,40,Spearman,200,199,0.0,0.637656559189266,0.0004532930000067381
-poc_subsampling,M1 : protéines ~ gras,subsample,40,dCov,200,199,0.0,0.5275000000000001,0.003902184499992245
-poc_subsampling,M1 : protéines ~ gras,subsample,40,HSIC,200,199,0.105,0.2375,0.002127252000008184
-poc_subsampling,M1 : protéines ~ gras,subsample,40,HHG,200,199,0.165,0.17,0.046022293500016076
-poc_subsampling,M1 : protéines ~ gras,subsample,40,L1-histogramme,200,199,0.005,0.798260517676795,0.0004197289999865461
-poc_subsampling,M1 : protéines ~ gras,subsample,40,L1-histogramme-permutation,200,199,0.075,0.39,0.0019069810000047482
-poc_subsampling,M1 : protéines ~ gras,subsample,40,L1-asymptotique,200,199,0.065,0.2964521583392976,0.0013227194999956282
-poc_subsampling,M1 : protéines ~ gras,subsample,40,L1-permutation,200,199,0.245,0.17,0.013100616999992098
-poc_subsampling,M1 : protéines ~ gras,subsample,60,Pearson,200,199,0.0,0.9999999999999947,0.0005037174999813487
-poc_subsampling,M1 : protéines ~ gras,subsample,60,Spearman,200,199,0.0,0.5898281544809225,0.000478018999999108
-poc_subsampling,M1 : protéines ~ gras,subsample,60,dCov,200,199,0.005,0.455,0.0049523754999967196
-poc_subsampling,M1 : protéines ~ gras,subsample,60,HSIC,200,199,0.175,0.18,0.0026228225000011207
-poc_subsampling,M1 : protéines ~ gras,subsample,60,HHG,200,199,0.4,0.075,0.10743360700000437
-poc_subsampling,M1 : protéines ~ gras,subsample,60,L1-histogramme,200,199,0.015,0.7872793553250693,0.0004427149999912672
-poc_subsampling,M1 : protéines ~ gras,subsample,60,L1-histogramme-permutation,200,199,0.085,0.335,0.00208204949998958
-poc_subsampling,M1 : protéines ~ gras,subsample,60,L1-asymptotique,200,199,0.18,0.20659032210269593,0.0014868700000079116
-poc_subsampling,M1 : protéines ~ gras,subsample,60,L1-permutation,200,199,0.36,0.10250000000000001,0.024861107499987156
-poc_subsampling,M1 : protéines ~ gras,subsample,80,Pearson,200,199,0.0,0.9999999999999938,0.0004776994999957651
-poc_subsampling,M1 : protéines ~ gras,subsample,80,Spearman,200,199,0.0,0.532036837202379,0.0004464020000085611
-poc_subsampling,M1 : protéines ~ gras,subsample,80,dCov,200,199,0.005,0.34,0.005741578000012737
-poc_subsampling,M1 : protéines ~ gras,subsample,80,HSIC,200,199,0.305,0.0975,0.003336157999996203
-poc_subsampling,M1 : protéines ~ gras,subsample,80,HHG,200,199,0.665,0.035,0.19344506999999567
-poc_subsampling,M1 : protéines ~ gras,subsample,80,L1-histogramme,200,199,0.025,0.7734961510785404,0.00046298099998409725
-poc_subsampling,M1 : protéines ~ gras,subsample,80,L1-histogramme-permutation,200,199,0.125,0.245,0.0019875259999935224
-poc_subsampling,M1 : protéines ~ gras,subsample,80,L1-asymptotique,200,199,0.33,0.09913049433155224,0.0016345434999891495
-poc_subsampling,M1 : protéines ~ gras,subsample,80,L1-permutation,200,199,0.525,0.045,0.0367189559999872
-poc_subsampling,M1 : protéines ~ gras,subsample,100,Pearson,200,199,0.0,0.999999999999993,0.0004694854999911513
-poc_subsampling,M1 : protéines ~ gras,subsample,100,Spearman,200,199,0.0,0.5342001660778115,0.0004475319999954763
-poc_subsampling,M1 : protéines ~ gras,subsample,100,dCov,200,199,0.015,0.255,0.006663134000007176
-poc_subsampling,M1 : protéines ~ gras,subsample,100,HSIC,200,199,0.485,0.055,0.004007840499994586
-poc_subsampling,M1 : protéines ~ gras,subsample,100,HHG,200,199,0.87,0.015,0.3076953489999994
-poc_subsampling,M1 : protéines ~ gras,subsample,100,L1-histogramme,200,199,0.025,0.6246597386825297,0.00046421999999779473
-poc_subsampling,M1 : protéines ~ gras,subsample,100,L1-histogramme-permutation,200,199,0.235,0.1775,0.0020120375000090007
-poc_subsampling,M1 : protéines ~ gras,subsample,100,L1-asymptotique,200,199,0.61,0.031160914797733322,0.00184385349999161
-poc_subsampling,M1 : protéines ~ gras,subsample,100,L1-permutation,200,199,0.755,0.015,0.05232057250000821
-poc_subsampling,M1 : protéines ~ gras,subsample,150,Pearson,200,199,0.0,0.9999999999999892,0.0004722965000212298
-poc_subsampling,M1 : protéines ~ gras,subsample,150,Spearman,200,199,0.0,0.4016458572753305,0.0004544049999992694
-poc_subsampling,M1 : protéines ~ gras,subsample,150,dCov,200,199,0.065,0.135,0.01074825449995842
-poc_subsampling,M1 : protéines ~ gras,subsample,150,HSIC,200,199,0.845,0.015,0.007643046999987746
-poc_subsampling,M1 : protéines ~ gras,subsample,150,HHG,200,199,1.0,0.005,0.7516951874999904
-poc_subsampling,M1 : protéines ~ gras,subsample,150,L1-histogramme,200,199,0.025,0.5713854946236576,0.0004982830000130889
-poc_subsampling,M1 : protéines ~ gras,subsample,150,L1-histogramme-permutation,200,199,0.28,0.13,0.002165938999979744
-poc_subsampling,M1 : protéines ~ gras,subsample,150,L1-asymptotique,200,199,0.985,0.0008011996252484906,0.0026684295000052316
-poc_subsampling,M1 : protéines ~ gras,subsample,150,L1-permutation,200,199,1.0,0.005,0.11279393899999945
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,Pearson,200,199,0.0,0.5640845226140454,0.00048508300000094096
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,Spearman,200,199,0.04,0.5399804659488765,0.00045034050000936077
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,dCov,200,199,0.025,0.4725,0.004009939499979964
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,HSIC,200,199,0.09,0.44,0.0020758025000020552
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,HHG,200,199,0.14,0.2925,0.04511643799997955
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,L1-histogramme,200,199,0.015,0.8484785813082241,0.0004015330000015638
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,L1-histogramme-permutation,200,199,0.065,0.4525,0.0018790154999805964
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,L1-asymptotique,200,199,0.095,0.36009991638470873,0.0012989330000152677
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,L1-permutation,200,199,0.21,0.2375,0.012940572500014014
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,Pearson,200,199,0.005,0.6315692283809616,0.0004826389999834646
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,Spearman,200,199,0.015,0.573488669056317,0.000442264499980638
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,dCov,200,199,0.01,0.4925,0.004512868000006165
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,HSIC,200,199,0.06,0.3975,0.0025024334999841358
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,HHG,200,199,0.275,0.1275,0.10113102049999156
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,L1-histogramme,200,199,0.01,0.8897768183043484,0.0004198919999964801
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,L1-histogramme-permutation,200,199,0.11,0.4575,0.0018810299999927338
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,L1-asymptotique,200,199,0.155,0.2116519183057966,0.0014089094999860663
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,L1-permutation,200,199,0.335,0.1125,0.02222067850001963
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,Pearson,200,199,0.01,0.5976516550763524,0.00047048499996549253
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,Spearman,200,199,0.015,0.6044703413633046,0.00045343200000047545
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,dCov,200,199,0.015,0.42,0.005583305499982316
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,HSIC,200,199,0.045,0.3775,0.0032238029999973605
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,HHG,200,199,0.395,0.075,0.18928492000000574
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,L1-histogramme,200,199,0.015,0.8876425421780008,0.0004559034999829237
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,L1-histogramme-permutation,200,199,0.075,0.4475,0.0019678264999924977
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,L1-asymptotique,200,199,0.36,0.09598954939161017,0.0015977635000012924
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,L1-permutation,200,199,0.56,0.04,0.03537131699999918
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,Pearson,200,199,0.01,0.6441132581432761,0.0004897439999922426
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,Spearman,200,199,0.015,0.5942728024932903,0.00045438199998670825
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,dCov,200,199,0.01,0.3675,0.006721072499999536
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,HSIC,200,199,0.08,0.375,0.004001548999980287
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,HHG,200,199,0.545,0.045,0.30612201649998383
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,L1-histogramme,200,199,0.005,0.9054220393943275,0.00047184800001787153
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,L1-histogramme-permutation,200,199,0.055,0.4975,0.0020123225000077127
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,L1-asymptotique,200,199,0.505,0.0476119180765346,0.0018861900000217702
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,L1-permutation,200,199,0.695,0.02,0.05365543300001718
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,Pearson,200,199,0.0,0.617076112837621,0.0004978459999733786
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,Spearman,200,199,0.0,0.6959439177624249,0.00046905049998713366
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,dCov,200,199,0.005,0.3025,0.011170847499954561
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,HSIC,200,199,0.035,0.28,0.007835602999961111
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,HHG,200,199,0.955,0.01,0.766681407999954
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,L1-histogramme,200,199,0.0,0.9488403599266613,0.0005153230000018993
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,L1-histogramme-permutation,200,199,0.015,0.6,0.0021923499999729756
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,L1-asymptotique,200,199,0.975,0.002313408129626938,0.0027308774999710295
-poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,L1-permutation,200,199,0.99,0.005,0.11761543650004569
+poc_subsampling,M1 : protéines ~ gras,subsample,40,Pearson,200,199,0.0,0.9999999999999946,0.0004562860000874025
+poc_subsampling,M1 : protéines ~ gras,subsample,40,Spearman,200,199,0.0,0.6823557684979857,0.00041545149997546105
+poc_subsampling,M1 : protéines ~ gras,subsample,40,dCov,200,199,0.0,0.6525000000000001,0.0038113189999648966
+poc_subsampling,M1 : protéines ~ gras,subsample,40,HSIC,200,199,0.085,0.435,0.0020902639999462735
+poc_subsampling,M1 : protéines ~ gras,subsample,40,HHG,200,199,0.08,0.29,0.04471781600000213
+poc_subsampling,M1 : protéines ~ gras,subsample,40,L1-histogramme,200,199,0.0,0.8638363305454246,0.0003790005000041674
+poc_subsampling,M1 : protéines ~ gras,subsample,40,L1-histogramme-permutation,200,199,0.045,0.52,0.0018354289999251705
+poc_subsampling,M1 : protéines ~ gras,subsample,40,L1-asymptotique,200,199,0.03,0.49728335932673373,0.001255636499990942
+poc_subsampling,M1 : protéines ~ gras,subsample,40,L1-permutation,200,199,0.11,0.3725,0.01311021700001902
+poc_subsampling,M1 : protéines ~ gras,subsample,60,Pearson,200,199,0.0,0.9999999999999932,0.0004667139999696701
+poc_subsampling,M1 : protéines ~ gras,subsample,60,Spearman,200,199,0.0,0.6342690945782588,0.0004444495000370807
+poc_subsampling,M1 : protéines ~ gras,subsample,60,dCov,200,199,0.0,0.6074999999999999,0.004638686500015865
+poc_subsampling,M1 : protéines ~ gras,subsample,60,HSIC,200,199,0.115,0.33,0.0025314860000094086
+poc_subsampling,M1 : protéines ~ gras,subsample,60,HHG,200,199,0.175,0.1925,0.09970990499999743
+poc_subsampling,M1 : protéines ~ gras,subsample,60,L1-histogramme,200,199,0.01,0.9086394506469389,0.0004149829999846588
+poc_subsampling,M1 : protéines ~ gras,subsample,60,L1-histogramme-permutation,200,199,0.06,0.5075000000000001,0.0019148930000483233
+poc_subsampling,M1 : protéines ~ gras,subsample,60,L1-asymptotique,200,199,0.07,0.41811823061189357,0.0013995729999578543
+poc_subsampling,M1 : protéines ~ gras,subsample,60,L1-permutation,200,199,0.14,0.3025,0.02394624250001698
+poc_subsampling,M1 : protéines ~ gras,subsample,80,Pearson,200,199,0.0,0.9999999999999938,0.00047319600002992956
+poc_subsampling,M1 : protéines ~ gras,subsample,80,Spearman,200,199,0.0,0.6806065368441147,0.0004414169999904516
+poc_subsampling,M1 : protéines ~ gras,subsample,80,dCov,200,199,0.0,0.5825,0.0055999615000246195
+poc_subsampling,M1 : protéines ~ gras,subsample,80,HSIC,200,199,0.09,0.275,0.003287565499988432
+poc_subsampling,M1 : protéines ~ gras,subsample,80,HHG,200,199,0.28,0.105,0.18851668249993736
+poc_subsampling,M1 : protéines ~ gras,subsample,80,L1-histogramme,200,199,0.01,0.8876425421780008,0.00046617299994977657
+poc_subsampling,M1 : protéines ~ gras,subsample,80,L1-histogramme-permutation,200,199,0.04,0.52,0.001984171500055254
+poc_subsampling,M1 : protéines ~ gras,subsample,80,L1-asymptotique,200,199,0.045,0.33663620056389026,0.0016828390000114268
+poc_subsampling,M1 : protéines ~ gras,subsample,80,L1-permutation,200,199,0.185,0.185,0.04078869050005096
+poc_subsampling,M1 : protéines ~ gras,subsample,100,Pearson,200,199,0.0,0.999999999999993,0.0004496204999782094
+poc_subsampling,M1 : protéines ~ gras,subsample,100,Spearman,200,199,0.0,0.6438491650580271,0.00044417650002515074
+poc_subsampling,M1 : protéines ~ gras,subsample,100,dCov,200,199,0.0,0.4725,0.006694207500004268
+poc_subsampling,M1 : protéines ~ gras,subsample,100,HSIC,200,199,0.12,0.185,0.004069382000011501
+poc_subsampling,M1 : protéines ~ gras,subsample,100,HHG,200,199,0.46,0.057499999999999996,0.30255760149998423
+poc_subsampling,M1 : protéines ~ gras,subsample,100,L1-histogramme,200,199,0.0,0.8906767923140568,0.00046584049999864874
+poc_subsampling,M1 : protéines ~ gras,subsample,100,L1-histogramme-permutation,200,199,0.05,0.4875,0.0020025970000006055
+poc_subsampling,M1 : protéines ~ gras,subsample,100,L1-asymptotique,200,199,0.1,0.265658896467292,0.002041999000027772
+poc_subsampling,M1 : protéines ~ gras,subsample,100,L1-permutation,200,199,0.26,0.145,0.06480581350001557
+poc_subsampling,M1 : protéines ~ gras,subsample,150,Pearson,200,199,0.0,0.9999999999999913,0.0004896839999446456
+poc_subsampling,M1 : protéines ~ gras,subsample,150,Spearman,200,199,0.0,0.5473266345118079,0.0004760295000210135
+poc_subsampling,M1 : protéines ~ gras,subsample,150,dCov,200,199,0.0,0.35,0.011103703000003406
+poc_subsampling,M1 : protéines ~ gras,subsample,150,HSIC,200,199,0.19,0.105,0.007889126999998552
+poc_subsampling,M1 : protéines ~ gras,subsample,150,HHG,200,199,0.955,0.015,0.7644143830000303
+poc_subsampling,M1 : protéines ~ gras,subsample,150,L1-histogramme,200,199,0.0,0.9139562076641589,0.0005279400000404166
+poc_subsampling,M1 : protéines ~ gras,subsample,150,L1-histogramme-permutation,200,199,0.0,0.4925,0.0022947279999812054
+poc_subsampling,M1 : protéines ~ gras,subsample,150,L1-asymptotique,200,199,0.23,0.1098475666701394,0.003194961999952284
+poc_subsampling,M1 : protéines ~ gras,subsample,150,L1-permutation,200,199,0.485,0.06,0.14996341650004297
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,Pearson,200,199,0.01,0.603169492465625,0.0004553775000317728
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,Spearman,200,199,0.025,0.5685679853932946,0.00041111849998287653
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,dCov,200,199,0.015,0.59,0.0038513485000066794
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,HSIC,200,199,0.015,0.575,0.002049010499945325
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,HHG,200,199,0.045,0.4375,0.043512419999956364
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,L1-histogramme,200,199,0.0,0.8771376533354396,0.00037654999999858774
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,L1-histogramme-permutation,200,199,0.075,0.555,0.0018182089999640993
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,L1-asymptotique,200,199,0.025,0.5696792789363851,0.001256249499988371
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,40,L1-permutation,200,199,0.07,0.49,0.01285048749997486
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,Pearson,200,199,0.01,0.5553394840484394,0.0004577754999672834
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,Spearman,200,199,0.01,0.5639779671593004,0.0004314794999800142
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,dCov,200,199,0.005,0.5375000000000001,0.004489706000015303
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,HSIC,200,199,0.01,0.625,0.0024989659999050673
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,HHG,200,199,0.055,0.4175,0.09732897700001786
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,L1-histogramme,200,199,0.0,0.9249962130400943,0.00041296099999499347
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,L1-histogramme-permutation,200,199,0.05,0.5725,0.0018613159999745221
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,L1-asymptotique,200,199,0.01,0.5409925846146326,0.001392622499963636
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,60,L1-permutation,200,199,0.045,0.455,0.023382812000022568
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,Pearson,200,199,0.01,0.5668287902178812,0.0005163289999927656
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,Spearman,200,199,0.0,0.5772349425921752,0.0004931390000137981
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,dCov,200,199,0.0,0.585,0.005963672500001849
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,HSIC,200,199,0.005,0.64,0.0035507420000726597
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,HHG,200,199,0.035,0.33,0.19932359199998473
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,L1-histogramme,200,199,0.0,0.9616777917383653,0.0004867244999786635
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,L1-histogramme-permutation,200,199,0.015,0.665,0.0021639484999695924
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,L1-asymptotique,200,199,0.015,0.521905908204615,0.0018689604999622134
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,80,L1-permutation,200,199,0.06,0.415,0.04432566999997789
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,Pearson,200,199,0.005,0.5288247459680526,0.0005311735000077533
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,Spearman,200,199,0.0,0.6299590787332477,0.0005135924999990493
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,dCov,200,199,0.005,0.565,0.007782875500026876
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,HSIC,200,199,0.01,0.65,0.004400083000007271
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,HHG,200,199,0.05,0.2875,0.3124725850000232
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,L1-histogramme,200,199,0.0,0.9304258181804088,0.000498209499994573
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,L1-histogramme-permutation,200,199,0.02,0.5625,0.002351176999979998
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,L1-asymptotique,200,199,0.015,0.45817350298483217,0.0022437179999883483
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,100,L1-permutation,200,199,0.055,0.36,0.0728746164999734
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,Pearson,200,199,0.0,0.43978137278055407,0.0005581615000096463
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,Spearman,200,199,0.0,0.6402520746528707,0.0005377010000415794
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,dCov,200,199,0.0,0.535,0.012710734999984652
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,HSIC,200,199,0.0,0.7,0.008662125000057586
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,HHG,200,199,0.035,0.175,0.7805821080000328
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,L1-histogramme,200,199,0.0,0.9394814468526612,0.0005637250000063432
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,L1-histogramme-permutation,200,199,0.01,0.59,0.0025774325000043063
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,L1-asymptotique,200,199,0.0,0.3597954273732613,0.0033428125000227737
+poc_subsampling,M3 : eau / (100 - gras) constant,subsample,150,L1-permutation,200,199,0.045,0.2525,0.15559390399999984
