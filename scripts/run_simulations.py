@@ -65,6 +65,10 @@ GENERATORS = {
     "IndUnif": ((1, 1), lambda n, a, rng: models.independent_uniform(n, rng)),
     "Y=X*eps": ((1, 1), lambda n, a, rng: models.multiplicative_noise(n, rng)),
     "4 Clouds": ((1, 1), lambda n, a, rng: models.four_clouds(n, rng)),
+    "4 Clouds (shared noise)": (
+        (1, 1),
+        lambda n, a, rng: models.four_clouds(n, rng, shared_noise=True),
+    ),
     "W": ((1, 1), lambda n, a, rng: models.w_shape(n, rng)),
     "Parabola": ((1, 1), lambda n, a, rng: models.parabola(n, rng)),
     "2 Parabolas": ((1, 1), lambda n, a, rng: models.two_parabolas(n, rng)),
@@ -78,6 +82,10 @@ GENERATORS = {
     "heteroscedastic": (
         (1, 1),
         lambda n, a, rng: models.heteroscedastic(n, a, rng),
+    ),
+    "gaussian": (
+        (1, 1),
+        lambda n, a, rng: models.gaussian_correlation(n, a, rng),
     ),
     "IndNorm (2,1)": (
         (2, 1),
@@ -332,6 +340,18 @@ def build_tasks(scale: float, n_perm: int) -> list[dict]:
                 add(
                     "l1_histogram_bins", "sinusoidal", "No", a, 200, name, 1000
                 )
+
+    # Setting (v) of the paper: Gaussian correlation, n = 100.  Appended
+    # last, again to keep the seeds of the cells above.
+    for rho in (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8):
+        for method in ["L1-asymptotic", "L1-permutation", "dCov", "HSIC"]:
+            add("power_gaussian", "gaussian", "No", rho, 100, method, 1000)
+
+    # Conjecture for the "4 Clouds, No" row of Table 1: the same noise on
+    # both coordinates.
+    for method in ["L1-asymptotic", "L1-permutation", "dCov", "HSIC", "HHG"]:
+        model = "4 Clouds (shared noise)"
+        add("four_clouds", model, "No", 0, 50, method, 1000)
 
     seeds = np.random.SeedSequence(20261204).spawn(len(tasks))
     for task, seed in zip(tasks, seeds, strict=True):

@@ -233,3 +233,27 @@ def test_l1_partition_test_level_and_power():
         l1_partition_test(dep[:, :1], dep[:, 1:], method="bootstrap")
     with pytest.raises(ValueError):
         l1_partition_test(dep[:, :1], dep[:, 1:], n_bins=1)
+
+
+def test_gaussian_correlation_has_the_requested_correlation():
+    from l1indep.models import gaussian_correlation
+
+    x = gaussian_correlation(20000, 0.6, 0)
+    assert x.shape == (20000, 2)
+    assert abs(np.corrcoef(x.T)[0, 1] - 0.6) < 0.02
+    assert abs(x[:, 1].std() - 1.0) < 0.02
+    with pytest.raises(ValueError):
+        gaussian_correlation(10, 1.0, 0)
+
+
+def test_four_clouds_shared_noise_is_dependent_inside_each_cloud():
+    from l1indep.models import four_clouds
+
+    x = four_clouds(4000, 0, shared_noise=True)
+    gap = x[:, 0] - x[:, 1]
+    assert np.allclose(gap, np.round(gap / 2.0) * 2.0)
+    assert abs(np.corrcoef(x.T)[0, 1] - 0.1) < 0.05
+    y = four_clouds(4000, 0)
+    gap = y[:, 0] - y[:, 1]
+    assert not np.allclose(gap, np.round(gap / 2.0) * 2.0)
+    assert abs(np.corrcoef(y.T)[0, 1]) < 0.05

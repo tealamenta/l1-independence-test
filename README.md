@@ -41,7 +41,7 @@ src/l1indep/
   bandwidth.py     critère leave-one-out du preprint de 2021 (hors version publiée)
   models.py        modèles de simulation : Section 6, exemples de Heller et al., cas vectoriels
   competitors.py   tests de référence : distance covariance, HSIC, HHG, L1 sur histogramme (2010)
-tests/             71 tests (formules, intégration exacte, invariances, niveau)
+tests/             73 tests (formules, intégration exacte, invariances, niveau)
 scripts/           étude de Monte-Carlo et preuve de concept sur données réelles
 results/           résultats CSV
 data/              jeu de données Tecator (avec sa note de permission)
@@ -144,10 +144,19 @@ Niveau (indépendance) :
   son écart-type n'atteint 1 que lentement (0,75 à n = 50 et 0,90 à n = 800
   sur données normales ; 0,82 à 0,94 sur données uniformes, où le niveau
   est de 4 à 5 % dès n = 50).
-* **« 4 Clouds » reste inexpliqué** : c'est un exemple *indépendant* dans
-  le paquet R `HHG` comme dans Fan et al. (2017), et tous les tests y
-  rejettent à environ 5 %. L'article rapporte une puissance de 1 sur cette
-  ligne, sans que sa définition figure dans l'une ou l'autre référence.
+* **« 4 Clouds, No » : une conjecture qui retrouve la ligne de l'article.**
+  C'est un exemple *indépendant* dans le paquet R `HHG` comme dans Fan et
+  al. (2017), et tous les tests y rejettent à environ 5 %. L'article
+  rapporte pourtant une puissance de 1 sur une ligne « dépendante » dont la
+  définition n'est publiée nulle part. En ajoutant le même bruit aux deux
+  coordonnées, on retrouve ses quatre colonnes comparables : L1 1,000
+  (article : 1), HHG 1,000 (1), distance covariance 0,092 (0,086), HSIC
+  0,085 (0,092). À confirmer auprès des auteurs.
+* **Le réglage (v) de l'article (corrélation gaussienne, n = 100) est
+  défavorable au test L1, ici comme dans l'article** : à ρ = 0,4, la
+  distance covariance rejette dans 97 % des cas, HSIC dans 76 %, le test
+  L1 dans 20 % (32 % par permutation). Une dépendance linéaire et globale
+  n'est pas le terrain d'un test local (`results/power_gaussian.csv`).
 * **La fenêtre leave-one-out du preprint est libérale sur certains modèles**
   (9 % sur 4 Clouds, 9 % sur le disque à θ = 0, n = 200), car elle dépend
   de la loi jointe.

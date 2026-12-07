@@ -153,8 +153,8 @@ joint est recalculé pour chaque permutation.
 ## 6. Modèles de simulation
 
 * Section 6 de l'article (`models.py`) : IndNorm, `X2 = X1 Z`, sinusoïdal
-  (ii), disque (iii) et hétéroscédastique (iv). Le réglage (v)
-  (corrélation gaussienne, n = 100) n'est pas implémenté.
+  (ii), disque (iii), hétéroscédastique (iv) et corrélation gaussienne
+  (v, n = 100).
 * Exemples de Heller, Heller et Gorfine (2013) du Tableau 1 : 4 Clouds, W,
   Parabola, 2 Parabolas, Circle, Diamond, transcrits de la fonction
   `hhg.example.datagen` du paquet R `HHG`. L'article dit suivre aussi Fan
@@ -165,11 +165,18 @@ joint est recalculé pour chaque permutation.
   tirage uniforme, la distance covariance retrouve les valeurs de
   l'article sur W et Circle, ce qu'elle ne fait pas avec la grille (voir
   le notebook, section 4).
-* **« 4 Clouds » reste inexpliqué.** Dans le paquet `HHG` comme dans Fan et
-  al. (2017, Tableau 3, une seule ligne « 4 indep. clouds »), c'est un
-  exemple où `X` et `Y` sont indépendantes. L'article rapporte une
-  puissance de 1 sur sa ligne « 4 Clouds, No » ; sa définition n'est donnée
-  dans aucune des deux références.
+* **« 4 Clouds, No » : une conjecture.** Dans le paquet `HHG` comme dans
+  Fan et al. (2017, Tableau 3, une seule ligne « 4 indep. clouds »), c'est
+  un exemple où `X` et `Y` sont indépendantes. L'article rapporte pourtant
+  une ligne « 4 Clouds, No » (puissance 1 pour L1, L2, HHG et Mintav ;
+  0,09 pour dHSIC et Dcov) dont la définition n'est donnée nulle part.
+  Ce profil — détection certaine par les tests locaux, corrélation
+  faible — est celui d'un même bruit ajouté aux deux coordonnées
+  (`four_clouds(shared_noise=True)`, corrélation 0,1). Avec ce modèle,
+  `results/four_clouds.csv` donne : L1 1,000 (article 1) ; HHG 1,000 (1) ;
+  distance covariance 0,092 (0,086) ; HSIC 0,085 (0,092). Les quatre
+  colonnes comparables sont retrouvées, mais cela reste une conjecture
+  tant que les auteurs ne l'ont pas confirmée.
 * Les deux modèles GEV ne sont pas implémentés : l'article et Fan et al.
   (2017) donnent leur structure (`X1 = W + N1`, `X2 = X1 + T + N2` ;
   `X1 = W + N1`, `X2 = 3W + N2`) mais pas les paramètres des lois de

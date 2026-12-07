@@ -4,7 +4,7 @@ Unless stated otherwise, a function returns an array of shape ``(n, 2)``
 whose two columns are the two univariate blocks (``dims = (1, 1)``).
 
 * Models of Section 6 of the paper: IndNorm, ``Y = X * eps`` and the
-  settings (ii)-(iv).
+  settings (ii)-(v).
 * The six examples of Heller, Heller and Gorfine (2013) used in Table 1
   of the paper.  They are transcribed from ``hhg.example.datagen`` in the
   R package ``HHG`` written by the same authors, with the correction of
@@ -16,9 +16,12 @@ whose two columns are the two univariate blocks (``dims = (1, 1)``).
 
 The two GEV models of Table 1 are left out: neither the paper nor Fan et
 al. (2017) gives the parameters of the Weibull and Frechet variables.
-The paper's "4 Clouds, dependent" row (power 1) is unexplained: in the
-``HHG`` package and in Fan et al. (2017) alike, the four clouds are an
-example where X and Y are independent.
+The paper's "4 Clouds, dependent" row (power 1) has no published
+definition: in the ``HHG`` package and in Fan et al. (2017) alike, the
+four clouds are an example where X and Y are independent.  Adding the
+same noise to both coordinates (``four_clouds(shared_noise=True)``)
+reproduces that row for the four tests available here; this is a
+conjecture, not the authors' definition.
 """
 
 from __future__ import annotations
@@ -152,6 +155,23 @@ def heteroscedastic(
     return np.column_stack([x, np.abs(x) ** rho * eps])
 
 
+def gaussian_correlation(
+    n: int,
+    rho: float,
+    random_state: int | np.random.Generator | None = None,
+) -> np.ndarray:
+    """Sample setting (v) of the paper: a bivariate normal pair.
+
+    ``X ~ N(0, 1)`` and ``Y = rho * X + sqrt(1 - rho^2) * eps`` with
+    ``eps ~ N(0, 1)``; ``rho = 0`` gives independence.
+    """
+    if not 0.0 <= rho < 1.0:
+        raise ValueError("rho must lie in [0, 1).")
+    z = _rng(random_state).standard_normal((n, 2))
+    y = rho * z[:, 0] + np.sqrt(1.0 - rho**2) * z[:, 1]
+    return np.column_stack([z[:, 0], y])
+
+
 def _latent(n: int, rng: np.random.Generator, grid: bool) -> np.ndarray:
     """Latent variable of the Heller et al. examples on ``[-1, 1]``.
 
@@ -164,16 +184,26 @@ def _latent(n: int, rng: np.random.Generator, grid: bool) -> np.ndarray:
 
 
 def four_clouds(
-    n: int, random_state: int | np.random.Generator | None = None
+    n: int,
+    random_state: int | np.random.Generator | None = None,
+    *,
+    shared_noise: bool = False,
 ) -> np.ndarray:
     """Sample the "4 independent clouds" example of Heller et al. (2013).
 
     Each coordinate is ``+/- 1`` (fair coin) plus ``N(0, 1/9)`` noise, the
     two coordinates being drawn independently: X and Y are independent.
+
+    With ``shared_noise`` the same noise is added to both coordinates, so
+    that X and Y are dependent inside each cloud (correlation 0.1).  This
+    is not a published model: it is a conjecture that reproduces the
+    "4 Clouds, No" row of Table 1 of the paper (see the notes).
     """
     rng = _rng(random_state)
     noise = rng.standard_normal((n, 2)) / 3.0
     centres = rng.choice([-1.0, 1.0], size=(n, 2))
+    if shared_noise:
+        noise[:, 1] = noise[:, 0]
     return centres + noise
 
 
