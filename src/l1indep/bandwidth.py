@@ -1,4 +1,4 @@
-"""Leave-one-out bandwidth choice of the 2021 preprint (experimental).
+"""Appendix: leave-one-out bandwidth choice of the 2021 preprint.
 
 The first versions of the paper (arXiv:2105.02164v1-v2, 2021, Section 3.1)
 select the bandwidths by maximising a leave-one-out criterion over
@@ -6,8 +6,9 @@ bandwidths of order ``n^(-1/(3d+1))``, under the constraint that each
 neighbourhood contains more than a minimal number of points and fewer
 than ``n - 1``.  **This criterion is not in the published version**
 (Bernoulli, 2025; arXiv v3): there, Section 5, the authors use the
-combinatorial method of Devroye and Lugosi (2001), which is not
-implemented in this package.
+combinatorial method of Devroye and Lugosi (2001), implemented in
+:mod:`l1indep.combinatorial`.  This module is kept only to document why
+the criterion was dropped: it inflates the level on some models.
 
 The search grid and the constants are not reported in the preprint; here
 the bandwidths are ``c_k * s_k * n^(-1/(3d+1))`` and the constants are

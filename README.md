@@ -27,8 +27,9 @@ Les numéros de théorèmes et de sections sont ceux de la version finale
 | Statistique `V_n`, centrage `a_n`, variance `σ²`, `T_n`, règle de rejet (Sections 2-3) | Implémentés, formule par formule |
 | Noyau uniforme, une fenêtre par coordonnée, ensemble `C` (Section 6, Remarque 2.1) | Identiques |
 | Intégration | Exacte ici ; numérique (`suave`) dans l'article |
-| Choix de fenêtre par la méthode combinatoire de Devroye et Lugosi (Section 5) | **Non implémenté** : règle `c · s_k · n^{-1/(3d+1)}` à la place |
-| Critère leave-one-out | Celui du preprint de 2021 (arXiv v1-v2), abandonné dans la version publiée ; fourni pour comparaison |
+| Choix de fenêtre par la méthode combinatoire de Devroye et Lugosi (Section 5) | Implémenté (`select_bandwidths_combinatorial`) ; l'article ne donne ni les fenêtres candidates ni la taille du sous-échantillon, qui sont des choix faits ici |
+| Fenêtre par défaut | Règle `c · s_k · n^{-1/(3d+1)}`, `c = 1` (choix fait ici) |
+| Critère leave-one-out | Annexe : celui du preprint de 2021 (arXiv v1-v2), abandonné dans la version publiée ; gardé pour montrer pourquoi |
 | Tableau 1 | 15 lignes sur 19 (sans les modèles GEV, dont les paramètres ne sont pas publiés) ; 3 des 8 concurrents |
 | Calibration par permutation, cas à trois coordonnées | Ajouts, hors article |
 
@@ -38,10 +39,11 @@ Les numéros de théorèmes et de sections sont ceux de la version finale
 src/l1indep/
   core.py          statistique V_n, centrage a_n, T_n, test (asymptotique, permutation)
   variance.py      constante σ² du Théorème 3.1 (noyau uniforme)
-  bandwidth.py     critère leave-one-out du preprint de 2021 (hors version publiée)
+  combinatorial.py choix de fenêtre par la méthode combinatoire (Section 5)
+  bandwidth.py     annexe : critère leave-one-out du preprint de 2021
   models.py        modèles de simulation : Section 6, exemples de Heller et al., cas vectoriels
   competitors.py   tests de référence : distance covariance, HSIC, HHG, L1 sur histogramme (2010)
-tests/             73 tests (formules, intégration exacte, invariances, niveau)
+tests/             80 tests (formules, intégration exacte, invariances, niveau)
 scripts/           étude de Monte-Carlo et preuve de concept sur données réelles
 results/           résultats CSV
 data/              jeu de données Tecator (avec sa note de permission)
@@ -67,6 +69,15 @@ print(result.statistic, result.p_value, result.reject)
 perm = l1_independence_test(
     data, dims=(1, 1), method="permutation", n_permutations=199, random_state=0
 )
+```
+
+Fenêtre choisie par la méthode combinatoire de la Section 5 de l'article :
+
+```python
+from l1indep import select_bandwidths_combinatorial
+
+choice = select_bandwidths_combinatorial(data)
+result = l1_independence_test(data, dims=(1, 1), bandwidths=choice.bandwidths)
 ```
 
 `dims` donne la dimension de chaque bloc : `(2, 1)` teste l'indépendance
@@ -122,12 +133,41 @@ Niveau (indépendance) :
 | Diamond | 0,033 | 0,029 | 0,022 | 0,044 |
 | 4 Clouds | 0,055 | 0,047 | 0,088 | 0,051 |
 
+### Fenêtre choisie par la méthode combinatoire (Section 5)
+
+Même protocole (n = 50, 1000 répétitions), fenêtre choisie sur chaque
+échantillon par `select_bandwidths_combinatorial` :
+
+| Modèle | Niveau : article | `c = 1` | combinatoire | Puissance : article | `c = 1` | combinatoire |
+|---|---|---|---|---|---|---|
+| IndNorm | 0,023 | 0,010 | 0,014 | | | |
+| W | 0,058 | 0,039 | 0,039 | 1 | 1,000 | 0,988 |
+| Parabola | 0,041 | 0,037 | 0,017 | 0,972 | 0,835 | 0,939 |
+| 2 Parabolas | 0,032 | 0,030 | 0,048 | 0,996 | 1,000 | 0,989 |
+| Circle | 0,055 | 0,035 | 0,040 | 1 | 0,998 | 0,990 |
+| Y = Xε | 0,025 | 0,006 | 0,011 | 0,892 | 0,811 | 0,820 |
+| Diamond | 0,033 | 0,029 | 0,011 | 0,473 | 0,259 | 0,325 |
+| 4 Clouds | 0,055 | 0,047 | 0,042 | | | |
+
+* **Le niveau reste sous 5 % sur tous les modèles**, contrairement au
+  critère leave-one-out : la méthode estime la densité, elle ne cherche pas
+  à rendre la statistique grande.
+* **La puissance se rapproche de celle de l'article là où `c = 1` était en
+  retard** (Parabola : 0,939 contre 0,835 ; Diamond : 0,325 contre 0,259),
+  au prix d'un ou deux points sur W, 2 Parabolas et Circle. Il reste un
+  écart sur Diamond et Y = Xε : les réglages de la méthode (fenêtres
+  candidates, taille du sous-échantillon) ne sont pas publiés.
+* **Le gain est net pour une dépendance globale** (réglage (v),
+  corrélation gaussienne, n = 100) : à ρ = 0,4 la puissance passe de 0,195
+  à 0,738, au niveau de HSIC (0,764). La méthode y choisit des fenêtres
+  plus larges.
+
 ![Courbes de puissance](figures/power.png)
 
 * **Les puissances de l'article sont retrouvées** sur W, Parabola,
   2 Parabolas, Circle et Y = Xε. Sur Diamond, le test est moins puissant
-  ici (0,26 à 0,41 contre 0,473) ; la fenêtre, qui n'est pas celle de
-  l'article, est l'explication la plus plausible.
+  ici (0,26 à 0,41 contre 0,473) ; la fenêtre explique une partie de
+  l'écart (voir la méthode combinatoire ci-dessous).
 * **Les tests concurrents retrouvent les valeurs de l'article** à quelques
   points près (distance covariance sur W : 0,915 contre 0,915 ; sur Circle :
   0,087 contre 0,076 ; HHG sur Diamond : 0,665 contre 0,643). Cet accord
@@ -157,9 +197,11 @@ Niveau (indépendance) :
   distance covariance rejette dans 97 % des cas, HSIC dans 76 %, le test
   L1 dans 20 % (32 % par permutation). Une dépendance linéaire et globale
   n'est pas le terrain d'un test local (`results/power_gaussian.csv`).
-* **La fenêtre leave-one-out du preprint est libérale sur certains modèles**
-  (9 % sur 4 Clouds, 9 % sur le disque à θ = 0, n = 200), car elle dépend
-  de la loi jointe.
+* **Annexe — la fenêtre leave-one-out du preprint est libérale sur
+  certains modèles** (9 % sur 4 Clouds, 9 % sur le disque à θ = 0,
+  n = 200) : elle choisit la fenêtre qui rend la statistique grande. Les
+  auteurs l'ont remplacée par la méthode combinatoire dans la version
+  publiée.
 * **Face au test L1 sur histogramme de Gretton et Györfi (2010)** (ajout,
   hors article), le test à noyau est nettement plus puissant avec les
   règles asymptotiques publiées, même en donnant à l'ancien test son

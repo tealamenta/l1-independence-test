@@ -34,8 +34,8 @@ la marge de la v3.
 | Sect. 3 | `T_n(C) = (sqrt(n) V_n(C) - a_n(C)) / σ` | `statistic` |
 | Th. 3.2 | rejeter si `T_n > z_{1-α}` | `l1_independence_test(method="asymptotic")` |
 | Sect. 6 | noyau uniforme `1{|u| ≤ 1/2}` ; `C = Π_k [min X_k - h_k/2, max X_k + h_k/2]` | `core._cells`, `core._grid` |
-| Sect. 5 | fenêtre par la méthode combinatoire de Devroye et Lugosi (2001) | **non implémenté** |
-| preprint 2021, Sect. 3.1 | critère leave-one-out pour la fenêtre | `bandwidth.select_bandwidths_loo` |
+| Sect. 5 | fenêtre par la méthode combinatoire de Devroye et Lugosi (2001) | `combinatorial.select_bandwidths_combinatorial` |
+| preprint 2021, Sect. 3.1 (annexe) | critère leave-one-out pour la fenêtre | `bandwidth.select_bandwidths_loo` |
 
 Non implémentés non plus : les alternatives locales (Section 4, résultat
 théorique) et les variantes pondérées ou `L_q` de la Remarque 3.3.
@@ -98,17 +98,46 @@ Contrôles (dans `tests/test_variance.py`) :
    `∫ f_{n,l} = 1` exactement et `V_n(C) = V_n`.
 2. **Intégration.** Les auteurs intègrent numériquement (algorithme `suave`
    du paquet R `cubature`, code R non publié). Ici l'intégrale est exacte.
-3. **Fenêtre : écart avec l'article.** L'article choisit le vecteur de
-   fenêtres par la méthode combinatoire de Devroye et Lugosi (Section 5),
-   sans en donner les réglages (classe de fenêtres, taille `m` du
-   sous-échantillon). Cette méthode n'est pas implémentée. Par défaut,
-   `h_k = c · s_k · n^{-1/(3d+1)}` avec `s_k` l'écart-type empirique et
-   `c = 1` : le taux vérifie les conditions du Théorème 3.1 (Remarque 3.1 :
-   tout taux `n^{-ϑ}` avec `0 < ϑ < 1/(3d)`), et le choix rend le test
-   invariant par changement d'échelle de chaque coordonnée (testé). Les
-   niveaux et puissances obtenus ici ne sont donc pas ceux d'une
-   reproduction à l'identique.
-4. **Critère leave-one-out : preprint de 2021 seulement.** Le module
+3. **Fenêtre par défaut.** `h_k = c · s_k · n^{-1/(3d+1)}` avec `s_k`
+   l'écart-type empirique et `c = 1` : le taux vérifie les conditions du
+   Théorème 3.1 (Remarque 3.1 : tout taux `n^{-ϑ}` avec `0 < ϑ < 1/(3d)`),
+   et le choix rend le test invariant par changement d'échelle de chaque
+   coordonnée (testé).
+4. **Fenêtre par la méthode combinatoire (Section 5).** L'article choisit
+   le vecteur de fenêtres par l'estimateur de distance minimale de Devroye
+   et Lugosi (2001, chap. 10), appliqué à la densité jointe, sans donner
+   ses réglages (ensemble des fenêtres candidates, taille `m` du
+   sous-échantillon). `combinatorial.py` l'implémente avec les choix
+   suivants :
+   * candidates : `c · s_k · n^{-1/(3d+1)}` pour `c` dans
+     {0,5 ; 0,75 ; 1 ; 1,25 ; 1,5 ; 2 ; 2,5 ; 3 ; 4 ; 5 ; 6 ; 8}. La grille
+     va jusqu'à 8 parce qu'avec une borne à 2,5 ou 4 le minimum du critère
+     était atteint au bord sur les données normales ;
+   * les `n - m` premières lignes donnent les estimateurs, les `m = n/2`
+     dernières la mesure empirique `μ_m` ;
+   * la classe de Yatracos est formée des ensembles `{f_a > f_b}` pour
+     tous les couples de candidates, et l'on retient la candidate qui
+     minimise `Δ_θ = sup_A |∫_A f_θ − μ_m(A)|` ;
+   * `∫_A f_θ` est calculée exactement (les estimateurs sont constants sur
+     les cellules de la grille commune à toutes les candidates) tant que
+     cette grille a moins de 4 millions de cellules ; au-delà (par exemple
+     `d = 2`, `n = 200`, ou `d = 3`), c'est la probabilité de `A` sous
+     `f_θ`, estimée par 4000 tirages de `f_θ`. Les deux calculs
+     s'accordent à 0,03 près sur le critère (testé) ;
+   * la constante choisie sur `n - m` points est ensuite appliquée à
+     l'échantillon entier.
+
+   Avec ces choix la méthode retient des fenêtres plus larges que `c = 1`
+   sur les données lisses (le plus souvent `c` entre 2,5 et 5 sur IndNorm
+   à `n = 50`) et plus étroites quand la structure est fine (`c` entre 1
+   et 2 sur Circle). Comme elle estime la densité jointe, la fenêtre
+   dépend de la loi jointe ; contrairement au critère leave-one-out, elle
+   ne cherche pas à rendre la statistique grande, et le niveau reste sous
+   5 % sur tous les modèles indépendants de l'étude
+   (`results/combinatorial.csv`). Ces réglages n'étant pas ceux, inconnus,
+   des auteurs, les valeurs obtenues ne sont pas une reproduction à
+   l'identique de leur colonne `L1`.
+5. **Annexe — critère leave-one-out du preprint de 2021.** Le module
    `bandwidth.py` implémente le critère de la Section 3.1 des versions
    v1-v2, absent de la version publiée. Le preprint impose plus de 10 et
    moins de `n - 1` voisins pour chaque observation, ce qui est impossible
@@ -122,14 +151,15 @@ Contrôles (dans `tests/test_variance.py`) :
    optimise la constante de chaque coordonnée à tour de rôle. L'étude compte
    les échantillons sans fenêtre admissible (colonne `fallbacks`) : il n'y
    en a aucun.
-5. **Valeurs négatives de `L̂_n`.** `L̂_n` estime une variance mais peut être
+6. **Valeurs négatives de `L̂_n`.** `L̂_n` estime une variance mais peut être
    négatif à distance finie ; il est tronqué à 0 avant la racine carrée.
-6. **Facteur `Π_l ∫_{C_l} f_l` dans la variance.** Les preuves du preprint
-   de 2021 (ses Lemmes 6 et 11) font apparaître ce facteur, que la
-   statistique `T_n` omet. Avec le pavé ci-dessus, il vaut 1 pour les
-   estimateurs. Ce point n'a pas été revérifié dans le supplément de la
-   version publiée.
-7. **Lignes « Indep = Yes » du Tableau 1.** L'article suit Fan et al.
+7. **Facteur `Π_l ∫_{C_l} f_l` dans la variance.** Les lemmes techniques
+   font apparaître ce facteur sur un ensemble borné (version publiée :
+   Lemme B.6 et éq. (B.36) ; preprint de 2021 : Lemmes 6 et 11), et la
+   statistique `T_n` l'omet. Il tend vers 1 quand l'ensemble grandit (preuve
+   du Théorème 3.1) ; avec le pavé ci-dessus, il vaut 1 pour les
+   estimateurs.
+8. **Lignes « Indep = Yes » du Tableau 1.** L'article suit Fan et al.
    (2017), qui disent seulement simuler des données indépendantes « en
    gardant les mêmes lois marginales ». Ici `X` vient d'un échantillon du
    modèle et `Y` d'un second échantillon indépendant, dont les valeurs sont

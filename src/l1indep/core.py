@@ -144,8 +144,8 @@ def rule_bandwidths(x: np.ndarray, c: float = 1.0) -> np.ndarray:
     This rule is a choice of this implementation.  In their simulations
     (Section 6) the authors select the bandwidth vector by the
     combinatorial method of Devroye and Lugosi (2001) described in their
-    Section 5, which is not implemented here; ``c`` is exposed for
-    sensitivity studies.
+    Section 5 (see :func:`l1indep.select_bandwidths_combinatorial`,
+    which selects ``c``); ``c`` is also exposed for sensitivity studies.
 
     Parameters
     ----------

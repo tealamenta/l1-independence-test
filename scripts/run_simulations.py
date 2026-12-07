@@ -47,6 +47,7 @@ from l1indep import (
     l1_independence_test,
     models,
     rule_bandwidths,
+    select_bandwidths_combinatorial,
     select_bandwidths_loo,
 )
 from l1indep.competitors import (
@@ -117,7 +118,8 @@ TABLE1 = [
 def sample(task: dict, rng: np.random.Generator) -> np.ndarray:
     """Draw one sample for ``task``."""
     _, generator = GENERATORS[task["model"]]
-    in_table1 = task["experiment"].startswith(("table1", "l1_histogram")) and (
+    prefixes = ("table1", "l1_histogram", "combinatorial")
+    in_table1 = task["experiment"].startswith(prefixes) and (
         task["model"] in dict(TABLE1)
     )
     if in_table1 and task["indep"] == "Yes":
@@ -141,6 +143,10 @@ def decide(method: str, x: np.ndarray, dims, rng, n_perm: int) -> tuple:
         return t > Z_ALPHA, t, False
     if method == "L1-asymptotic":
         t = l1_components(x, dims).statistic
+        return t > Z_ALPHA, t, False
+    if method == "L1-asymptotic-DL":
+        h = select_bandwidths_combinatorial(x).bandwidths
+        t = l1_components(x, dims, h).statistic
         return t > Z_ALPHA, t, False
     if method in ("L1-asymptotic-LOO", "L1-asymptotic-LOOk"):
         fallback = False
@@ -352,6 +358,17 @@ def build_tasks(scale: float, n_perm: int) -> list[dict]:
     for method in ["L1-asymptotic", "L1-permutation", "dCov", "HSIC", "HHG"]:
         model = "4 Clouds (shared noise)"
         add("four_clouds", model, "No", 0, 50, method, 1000)
+
+    # Bandwidth chosen by the combinatorial method of Section 5.
+    method = "L1-asymptotic-DL"
+    for n in (50, 100):
+        add("combinatorial", "IndNorm", "Yes", 0, n, method, 1000)
+    for model, n in TABLE1:
+        for indep in ("Yes", "No"):
+            add("combinatorial", model, indep, 0, n, method, 1000)
+    add("combinatorial", "4 Clouds (shared noise)", "No", 0, 50, method, 1000)
+    for rho in (0.2, 0.4, 0.6):
+        add("combinatorial", "gaussian", "No", rho, 100, method, 1000)
 
     seeds = np.random.SeedSequence(20261204).spawn(len(tasks))
     for task, seed in zip(tasks, seeds, strict=True):
