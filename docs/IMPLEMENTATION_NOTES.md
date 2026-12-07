@@ -180,7 +180,20 @@ la médiane) et HHG (somme des khi-deux de Heller et al., distances
 euclidiennes, comme `hhg.test` du paquet R). La statistique HHG est codée
 ici en `O(n² log n)` avec un arbre de Fenwick, compilée par `numba`, et
 vérifiée contre sa définition (y compris avec des ex æquo). Tous sont
-calibrés par permutation. L'article compare aussi le test `L2` de
+calibrés par permutation.
+
+Le test L1 sur histogramme de Gretton et Györfi (2010, JMLR 11) est ajouté
+comme point de comparaison historique : c'est le test L1 antérieur dont
+l'article dit reprendre les problèmes ouverts, mais il ne figure pas dans
+son Tableau 1. Statistique `L_n = Σ |ν_n(A×B) - μ_n1(A) μ_n2(B)|` sur une
+partition produit ; règle asymptotique de leur Corollaire 4, `L_n >
+sqrt(2/π) sqrt(m m'/n) + σ Φ^{-1}(1-α)/sqrt(n)` avec `σ² = 1 - 2/π`, dont
+le centrage est une borne supérieure (d'où un niveau très inférieur à 5 %).
+Les cellules sont équiprobables, 4 intervalles par coordonnée, comme dans
+la plupart de leurs expériences ; ce découpage par coordonnée et par
+quantiles empiriques est un choix d'implémentation.
+
+L'article compare aussi le test `L2` de
 Rosenblatt, Mintav et les mesures `R_n`, `S_n`, `Q*_n` de Jin et Matteson ;
 ils ne sont pas implémentés.
 

@@ -11,7 +11,9 @@ Writes one CSV file per experiment in ``results/``:
 * ``convergence.csv``  mean and standard deviation of ``T_n`` under
                        independence as ``n`` grows (check of Theorem 3.1);
 * ``vectors.csv``      three coordinates, ``dims = (2, 1)`` and
-                       ``(1, 1, 1)`` (beyond the paper).
+                       ``(1, 1, 1)`` (beyond the paper);
+* ``l1_histogram.csv`` the earlier partition-based L1 test of Gretton and
+                       Gyorfi (2010) on the same models (beyond the paper).
 
 The protocol follows Section 6 of the paper: Table 1 at n = 50, level
 5 %, 1000 replications and 199 permutations for the tests calibrated by
@@ -45,7 +47,12 @@ from l1indep import (
     rule_bandwidths,
     select_bandwidths_loo,
 )
-from l1indep.competitors import dcov_test, hhg_test, hsic_test
+from l1indep.competitors import (
+    dcov_test,
+    hhg_test,
+    hsic_test,
+    l1_partition_test,
+)
 
 ALPHA = 0.05
 Z_ALPHA = stats.norm.ppf(1.0 - ALPHA)
@@ -100,7 +107,9 @@ TABLE1 = [
 def sample(task: dict, rng: np.random.Generator) -> np.ndarray:
     """Draw one sample for ``task``."""
     _, generator = GENERATORS[task["model"]]
-    in_table1 = task["experiment"] == "table1" and task["model"] != "IndNorm"
+    in_table1 = task["experiment"] in ("table1", "l1_histogram") and (
+        task["model"] in dict(TABLE1)
+    )
     if in_table1 and task["indep"] == "Yes":
         return models.independent_version(
             lambda n, r: generator(n, task["param"], r), task["n"], rng
@@ -146,6 +155,17 @@ def decide(method: str, x: np.ndarray, dims, rng, n_perm: int) -> tuple:
             random_state=rng,
         )
         return result.reject, math.nan, False
+    if method in ("L1-hist-asymptotic", "L1-hist-permutation") and (
+        len(dims) == 2
+    ):
+        p = l1_partition_test(
+            x[:, :first],
+            x[:, first:],
+            method=method.removeprefix("L1-hist-"),
+            n_permutations=n_perm,
+            random_state=rng,
+        )
+        return p <= ALPHA, math.nan, False
     tests = {"dCov": dcov_test, "HSIC": hsic_test, "HHG": hhg_test}
     if method in tests and len(dims) == 2:
         p = tests[method](
@@ -281,6 +301,21 @@ def build_tasks(scale: float, n_perm: int) -> list[dict]:
             add("vectors", model, indep, 0, 100, method, 300)
             add("vectors", model, indep, 0, 50, method, 300)
         add("vectors", model, indep, 0, 50, "L1-permutation-c2.0", 100, 99)
+
+    # Earlier L1 test of Gretton and Gyorfi (2010), on a partition.  These
+    # cells come last so that the seeds of the cells above do not change.
+    hist = ["L1-hist-asymptotic", "L1-hist-permutation"]
+    for method in hist:
+        for n in (50, 100, 200):
+            add("l1_histogram", "IndNorm", "Yes", 0, n, method, 1000)
+        for model, n in TABLE1:
+            for indep in ("Yes", "No"):
+                add("l1_histogram", model, indep, 0, n, method, 1000)
+        for model, params in curves.items():
+            for a in params:
+                null = model != "sinusoidal" and a == 0
+                indep = "Yes" if null else "No"
+                add("l1_histogram", model, indep, a, 200, method, 1000)
 
     seeds = np.random.SeedSequence(20261204).spawn(len(tasks))
     for task, seed in zip(tasks, seeds, strict=True):

@@ -1,6 +1,9 @@
-"""Reference tests used for comparison: distance covariance, HSIC, HHG.
+"""Reference tests used for comparison.
 
-All are calibrated by permutation, as in Section 6 of the paper.
+Distance covariance, HSIC and HHG are calibrated by permutation, as in
+Section 6 of the paper.  The partition-based L1 test of Gretton and Gyorfi
+(2010) is the earlier L1 test whose open problems motivate the paper; it
+is not among the competitors of its Table 1.
 """
 
 from __future__ import annotations
@@ -8,6 +11,7 @@ from __future__ import annotations
 import functools
 
 import numpy as np
+from scipy import stats
 
 
 def dcov_test(
@@ -172,3 +176,82 @@ def hhg_test(
         permuted = np.ascontiguousarray(dy[np.ix_(perm, perm)])
         exceed += statistic(dx, permuted) >= observed
     return (1.0 + exceed) / (1.0 + n_permutations)
+
+
+def _equiprobable_cells(z: np.ndarray, n_bins: int) -> tuple[np.ndarray, int]:
+    """Assign every row of ``z`` to a cell of an equiprobable partition.
+
+    Each coordinate is cut at its empirical quantiles into ``n_bins``
+    intervals; a cell is a product of such intervals, so there are
+    ``n_bins ** d`` cells.  Returns the cell index of every observation
+    and the number of cells.
+    """
+    z = np.asarray(z, dtype=float).reshape(len(z), -1)
+    levels = np.arange(1, n_bins) / n_bins
+    index = np.zeros(len(z), dtype=np.int64)
+    for column in z.T:
+        cuts = np.quantile(column, levels)
+        index = index * n_bins + np.searchsorted(cuts, column, side="left")
+    return index, n_bins ** z.shape[1]
+
+
+def _l1_partition_statistic(
+    ix: np.ndarray, iy: np.ndarray, m_x: int, m_y: int
+) -> float:
+    """Return ``L_n = sum_{A,B} |nu_n(A x B) - mu_n1(A) mu_n2(B)|``."""
+    n = len(ix)
+    joint = np.bincount(ix * m_y + iy, minlength=m_x * m_y) / n
+    joint = joint.reshape(m_x, m_y)
+    product = np.outer(joint.sum(axis=1), joint.sum(axis=0))
+    return float(np.sum(np.abs(joint - product)))
+
+
+def l1_partition_test(
+    x: np.ndarray,
+    y: np.ndarray,
+    *,
+    n_bins: int = 4,
+    method: str = "asymptotic",
+    n_permutations: int = 199,
+    random_state: int | np.random.Generator | None = None,
+) -> float:
+    """Return the p-value of the partition-based L1 test (2010).
+
+    Test of Gretton and Gyorfi (2010), "Consistent nonparametric tests of
+    independence", JMLR 11, 1391-1423.  The spaces of ``x`` and ``y`` are
+    partitioned into ``m`` and ``m'`` cells and the statistic is the L1
+    distance between the empirical joint measure and the product of the
+    empirical marginals on the product partition.
+
+    ``method="asymptotic"`` applies their Corollary 4: reject when
+    ``L_n > sqrt(2/pi) sqrt(m m'/n) + sigma Phi^{-1}(1 - alpha) / sqrt(n)``
+    with ``sigma^2 = 1 - 2/pi``; the p-value returned is the one of that
+    rule.  The centring term is an upper bound of the true one, so the
+    rule is conservative.  ``method="permutation"`` permutes ``y``, as the
+    authors also do in their experiments.
+
+    The partitions are "roughly equiprobable", as in their Section 5:
+    here each coordinate is cut at its empirical quantiles into ``n_bins``
+    intervals (4 in most of their experiments), which gives
+    ``n_bins ** d`` cells.  The theory is stated for fixed partitions with
+    ``m m' / n -> 0``; data-driven cells are the authors' practical choice.
+    """
+    if n_bins < 2:
+        raise ValueError("n_bins must be at least 2.")
+    ix, m_x = _equiprobable_cells(x, n_bins)
+    iy, m_y = _equiprobable_cells(y, n_bins)
+    n = len(ix)
+    observed = _l1_partition_statistic(ix, iy, m_x, m_y)
+    if method == "asymptotic":
+        centre = np.sqrt(2.0 / np.pi) * np.sqrt(m_x * m_y / n)
+        sigma = np.sqrt(1.0 - 2.0 / np.pi)
+        return float(stats.norm.sf(np.sqrt(n) * (observed - centre) / sigma))
+    if method == "permutation":
+        rng = np.random.default_rng(random_state)
+        exceed = sum(
+            _l1_partition_statistic(ix, rng.permutation(iy), m_x, m_y)
+            >= observed
+            for _ in range(n_permutations)
+        )
+        return (1.0 + exceed) / (1.0 + n_permutations)
+    raise ValueError("method must be 'asymptotic' or 'permutation'.")

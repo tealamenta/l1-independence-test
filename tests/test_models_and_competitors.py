@@ -5,10 +5,13 @@ from scipy import stats
 from l1indep import select_bandwidths_loo
 from l1indep.competitors import (
     _distances,
+    _equiprobable_cells,
     _hhg_statistic,
+    _l1_partition_statistic,
     dcov_test,
     hhg_test,
     hsic_test,
+    l1_partition_test,
 )
 from l1indep.models import (
     circle,
@@ -177,3 +180,47 @@ def test_loo_bandwidth_selection_infeasible_grid():
     x = independent_normal(30, 7)
     with pytest.raises(ValueError):
         select_bandwidths_loo(x, (1, 1), [0.01], min_count=10)
+
+
+def test_equiprobable_cells_are_balanced():
+    z = np.random.default_rng(0).standard_normal((400, 2))
+    index, m = _equiprobable_cells(z, 4)
+    assert m == 16
+    assert index.min() >= 0 and index.max() < 16
+    one_dim, m1 = _equiprobable_cells(z[:, 0], 4)
+    assert m1 == 4
+    np.testing.assert_array_equal(np.bincount(one_dim), [100] * 4)
+
+
+def test_l1_partition_statistic_matches_definition():
+    rng = np.random.default_rng(1)
+    ix, iy = rng.integers(0, 3, 60), rng.integers(0, 4, 60)
+    expected = 0.0
+    for a in range(3):
+        for b in range(4):
+            joint = np.mean((ix == a) & (iy == b))
+            expected += abs(joint - np.mean(ix == a) * np.mean(iy == b))
+    assert _l1_partition_statistic(ix, iy, 3, 4) == pytest.approx(expected)
+    # L1 distance between two probability vectors: between 0 and 2.
+    assert 0.0 <= expected <= 2.0
+    assert _l1_partition_statistic(ix, ix, 3, 3) > 0.5
+
+
+def test_l1_partition_test_level_and_power():
+    rng = np.random.default_rng(2)
+    null = [
+        l1_partition_test(z[:, :1], z[:, 1:])
+        for z in (independent_normal(200, rng) for _ in range(300))
+    ]
+    # Corollary 4 uses an upper bound of the centring: conservative.
+    assert np.mean(np.array(null) <= 0.05) <= 0.05
+    dep = multiplicative_noise(200, 3)
+    ind = independent_normal(200, 4)
+    for method in ("asymptotic", "permutation"):
+        kwargs = {"method": method, "random_state": 0}
+        assert l1_partition_test(dep[:, :1], dep[:, 1:], **kwargs) < 0.05
+        assert l1_partition_test(ind[:, :1], ind[:, 1:], **kwargs) > 0.01
+    with pytest.raises(ValueError):
+        l1_partition_test(dep[:, :1], dep[:, 1:], method="bootstrap")
+    with pytest.raises(ValueError):
+        l1_partition_test(dep[:, :1], dep[:, 1:], n_bins=1)

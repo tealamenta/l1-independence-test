@@ -40,8 +40,8 @@ src/l1indep/
   variance.py      constante σ² du Théorème 3.1 (noyau uniforme)
   bandwidth.py     critère leave-one-out du preprint de 2021 (hors version publiée)
   models.py        modèles de simulation : Section 6, exemples de Heller et al., cas vectoriels
-  competitors.py   tests de référence : distance covariance, HSIC et HHG
-tests/             67 tests (formules, intégration exacte, invariances, niveau)
+  competitors.py   tests de référence : distance covariance, HSIC, HHG, L1 sur histogramme (2010)
+tests/             70 tests (formules, intégration exacte, invariances, niveau)
 scripts/           étude de Monte-Carlo et preuve de concept sur données réelles
 results/           résultats CSV
 data/              jeu de données Tecator (avec sa note de permission)
@@ -149,6 +149,11 @@ Niveau (indépendance) :
 * **La fenêtre leave-one-out du preprint est libérale sur certains modèles**
   (9 % sur 4 Clouds, 9 % sur le disque à θ = 0, n = 200), car elle dépend
   de la loi jointe.
+* **Face au test L1 sur histogramme de Gretton et Györfi (2010)** (ajout,
+  hors article), le test à noyau est nettement plus puissant avec les
+  règles asymptotiques publiées : 0,81 contre 0,27 sur Y = Xε, 1,00 contre
+  0,63 sur W, 0,84 contre 0,01 sur le sinusoïdal de fréquence 3. La règle
+  de 2010 a un niveau de 0,1 à 0,7 %.
 * **En dimension 3** (au-delà de l'article), la règle asymptotique avec
   `c = 1` ne rejette jamais à n = 100 ; avec `c = 2` ou par permutation, le
   test détecte une dépendance mutuelle entre trois variables indépendantes
@@ -165,20 +170,26 @@ protéines et spectre d'absorbance). Un modèle de régression est adéquat si
 ses résidus sont indépendants des covariables ; pour un modèle linéaire, la
 corrélation de Pearson vaut zéro par construction et ne peut rien dire.
 
-p-valeurs sur l'échantillon complet (n = 215, 999 permutations) :
+p-valeurs sur l'échantillon complet (n = 215, 999 permutations). « L1
+histogramme » est le test L1 antérieur de Gretton et Györfi (2010), « L1
+noyau » celui de l'article, tous deux avec leur règle asymptotique :
 
-| Modèle testé | Pearson | Spearman | dCov | HSIC | HHG | L1 asymptotique | L1 permutation |
-|---|---|---|---|---|---|---|---|
-| M1 : protéines ~ gras (résidus contre gras) | 1,000 | 0,302 | 0,049 | 0,004 | 0,001 | < 0,001 | 0,001 |
-| M3 : eau / (100 − gras) constant | 0,559 | 0,715 | 0,218 | 0,198 | 0,003 | < 0,001 | 0,001 |
-| M4 : gras ~ 5 composantes du spectre | 1,000 | < 0,001 | 0,001 | 0,001 | 0,001 | < 0,001 | 0,001 |
+| Modèle testé | Pearson | Spearman | dCov | HSIC | HHG | L1 histogramme (2010) | L1 noyau (article) | L1 noyau, permutation |
+|---|---|---|---|---|---|---|---|---|
+| M1 : protéines ~ gras (résidus contre gras) | 1,000 | 0,302 | 0,049 | 0,004 | 0,001 | 0,317 | < 0,001 | 0,001 |
+| M3 : eau / (100 − gras) constant | 0,559 | 0,715 | 0,218 | 0,198 | 0,003 | 0,974 | < 0,001 | 0,001 |
+| M4 : gras ~ 5 composantes du spectre | 1,000 | < 0,001 | 0,001 | 0,001 | 0,001 | < 0,001 | < 0,001 | 0,001 |
 
 ![Fréquence de rejet par sous-échantillonnage](figures/poc_subsampling.png)
 
-* Le test L1 détecte des défauts de modèle invisibles pour la corrélation,
-  et, sur M3, manqués aussi par la distance covariance et HSIC ; seul HHG
-  fait jeu égal.
-* La règle asymptotique donne une p-valeur en 6 millisecondes, sans
+* Le test L1 de l'article détecte des défauts de modèle invisibles pour la
+  corrélation, et, sur M3, manqués aussi par la distance covariance et
+  HSIC ; seul HHG fait jeu égal.
+* **Il fait beaucoup mieux que le test L1 sur histogramme de 2010**, qui ne
+  rejette ni M1 ni M3 et ne détecte le défaut que dans 0 à 2,5 % des
+  sous-échantillons (jusqu'à 28 % une fois calibré par permutation), contre
+  98 à 100 % pour le test à noyau à n = 150.
+* La règle asymptotique donne une p-valeur en quelques millisecondes, sans
   rééchantillonnage (HHG : 8 secondes avec 999 permutations) ; elle est en
   contrepartie moins sensible que la version par permutation.
 * Contrôles négatifs (résidus mélangés, modèle bien spécifié) : 2,5 à 4,5 %

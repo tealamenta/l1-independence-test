@@ -8,7 +8,8 @@ covariates.  For a least-squares linear model, the Pearson correlation
 between the residuals and the covariates is zero by construction, so a
 general test of independence is needed.  The script compares the L1 test
 (asymptotic rule of Theorem 3.2 and permutation calibration) with Pearson,
-Spearman, distance covariance, HSIC and HHG.
+Spearman, distance covariance, HSIC, HHG and the earlier partition-based
+L1 test of Gretton and Gyorfi (2010).
 
 Writes four CSV files in ``results/``:
 
@@ -40,7 +41,12 @@ import pandas as pd
 from scipy import stats
 
 from l1indep import l1_independence_test, rule_bandwidths
-from l1indep.competitors import dcov_test, hhg_test, hsic_test
+from l1indep.competitors import (
+    dcov_test,
+    hhg_test,
+    hsic_test,
+    l1_partition_test,
+)
 
 ALPHA = 0.05
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -132,12 +138,15 @@ CASES = {
 }
 
 
-def battery(x, y, rng, n_perm: int) -> dict[str, float]:
+def battery(x, y, rng, n_perm: int, rng_hist=None) -> dict[str, float]:
     """Return the p-value of every test for the pair ``(x, y)``.
 
     The bandwidth constant of the L1 test is ``c = 1`` for two
     coordinates and ``c = 2`` for three (see the study of the README: with
     three coordinates and ``c = 1`` the asymptotic rule never rejects).
+    The partition-based L1 test of 2010 uses 4 bins per coordinate; its
+    permutations draw from the separate generator ``rng_hist``, so that
+    the random numbers used by the other tests do not depend on it.
     """
     x = np.asarray(x, dtype=float).reshape(len(x), -1)
     y = np.asarray(y, dtype=float).reshape(len(y), -1)
@@ -160,6 +169,14 @@ def battery(x, y, rng, n_perm: int) -> dict[str, float]:
             z, dims, method="permutation", bandwidths=h, **perm
         ).p_value
     )
+    tests["L1-histogramme"] = lambda: l1_partition_test(x, y)
+    tests["L1-histogramme-permutation"] = lambda: l1_partition_test(
+        x,
+        y,
+        method="permutation",
+        n_permutations=n_perm,
+        random_state=rng if rng_hist is None else rng_hist,
+    )
     out = {}
     for name, run in tests.items():
         start = time.perf_counter()
@@ -177,6 +194,8 @@ TESTS = [
     "dCov",
     "HSIC",
     "HHG",
+    "L1-histogramme",
+    "L1-histogramme-permutation",
     "L1-asymptotique",
     "L1-permutation",
 ]
@@ -190,6 +209,7 @@ def subset(data: dict, index: np.ndarray) -> dict:
 def run_task(task: dict) -> list[dict]:
     """Run one block of replications and return one row per test."""
     rng = np.random.default_rng(task["seed"])
+    rng_hist = np.random.default_rng([task["seed"], 1])
     data = load_tecator()
     n_all = len(data["fat"])
     case = CASES[task["case"]]
@@ -215,7 +235,7 @@ def run_task(task: dict) -> list[dict]:
             x, y = fat, residuals(simulated, fat)
         else:
             raise ValueError(task["kind"])
-        pvalues.append(battery(x, y, rng, task["n_perm"]))
+        pvalues.append(battery(x, y, rng, task["n_perm"], rng_hist))
     table = pd.DataFrame(pvalues)
     rows = []
     for test in TESTS:
