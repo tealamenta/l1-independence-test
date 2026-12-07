@@ -41,10 +41,12 @@ src/l1indep/
   bandwidth.py     critère leave-one-out du preprint de 2021 (hors version publiée)
   models.py        modèles de simulation : Section 6, exemples de Heller et al., cas vectoriels
   competitors.py   tests de référence : distance covariance, HSIC et HHG
-tests/             62 tests (formules, intégration exacte, invariances, niveau)
-scripts/           étude de Monte-Carlo complète
-results/           résultats CSV de l'étude
-notebooks/demo.ipynb   démonstration et lecture des résultats
+tests/             67 tests (formules, intégration exacte, invariances, niveau)
+scripts/           étude de Monte-Carlo et preuve de concept sur données réelles
+results/           résultats CSV
+data/              jeu de données Tecator (avec sa note de permission)
+notebooks/demo.ipynb          démonstration et lecture de l'étude de Monte-Carlo
+notebooks/poc_tecator.ipynb   preuve de concept : valider un modèle avec le test L1
 docs/IMPLEMENTATION_NOTES.md   formules → code, et choix sur les points non précisés
 ```
 
@@ -156,6 +158,38 @@ Niveau (indépendance) :
 
 Le détail est dans `notebooks/demo.ipynb`.
 
+## Preuve de concept sur données réelles
+
+Jeu de données Tecator (215 échantillons de viande : teneurs en eau, gras,
+protéines et spectre d'absorbance). Un modèle de régression est adéquat si
+ses résidus sont indépendants des covariables ; pour un modèle linéaire, la
+corrélation de Pearson vaut zéro par construction et ne peut rien dire.
+
+p-valeurs sur l'échantillon complet (n = 215, 999 permutations) :
+
+| Modèle testé | Pearson | Spearman | dCov | HSIC | HHG | L1 asymptotique | L1 permutation |
+|---|---|---|---|---|---|---|---|
+| M1 : protéines ~ gras (résidus contre gras) | 1,000 | 0,302 | 0,049 | 0,004 | 0,001 | < 0,001 | 0,001 |
+| M3 : eau / (100 − gras) constant | 0,559 | 0,715 | 0,218 | 0,198 | 0,003 | < 0,001 | 0,001 |
+| M4 : gras ~ 5 composantes du spectre | 1,000 | < 0,001 | 0,001 | 0,001 | 0,001 | < 0,001 | 0,001 |
+
+![Fréquence de rejet par sous-échantillonnage](figures/poc_subsampling.png)
+
+* Le test L1 détecte des défauts de modèle invisibles pour la corrélation,
+  et, sur M3, manqués aussi par la distance covariance et HSIC ; seul HHG
+  fait jeu égal.
+* La règle asymptotique donne une p-valeur en 6 millisecondes, sans
+  rééchantillonnage (HHG : 8 secondes avec 999 permutations) ; elle est en
+  contrepartie moins sensible que la version par permutation.
+* Contrôles négatifs (résidus mélangés, modèle bien spécifié) : 2,5 à 4,5 %
+  de rejets pour le test L1, au niveau nominal de 5 %.
+* Bloc vectoriel (résidus contre deux composantes du spectre) : rejet dans
+  100 % des sous-échantillons de taille 100.
+
+Limites : un seul jeu de données, des teneurs arrondies (ex æquo), et aucun
+des modèles essayés n'est accepté. Le détail et les réserves sont dans
+`notebooks/poc_tecator.ipynb`.
+
 ## Reproduire
 
 ```bash
@@ -165,6 +199,7 @@ ruff check . && ruff format --check . && pycodestyle --max-line-length=79 src te
 python scripts/run_simulations.py --workers 4      # étude complète
 python scripts/run_simulations.py --only table1    # une seule expérience
 python scripts/run_simulations.py --quick --out /tmp/essai   # essai rapide
+python scripts/run_poc_tecator.py --workers 4      # preuve de concept (Tecator)
 ```
 
 L'étude complète demande environ 2 heures de calcul cumulé (53 minutes sur

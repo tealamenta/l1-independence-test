@@ -1,0 +1,11 @@
+experiment,case,kind,n,test,reps,n_permutations,rejection_rate,median_p_value,seconds_per_test
+poc_vectors,"V1 : gras ~ 5 composantes, contre (CP1, CP2)",subsample,100,dCov,40,99,0.475,0.06,0.004570110500026203
+poc_vectors,"V1 : gras ~ 5 composantes, contre (CP1, CP2)",subsample,100,HSIC,40,99,0.9,0.01,0.0026038985000695902
+poc_vectors,"V1 : gras ~ 5 composantes, contre (CP1, CP2)",subsample,100,HHG,40,99,0.95,0.02,0.1602042759999449
+poc_vectors,"V1 : gras ~ 5 composantes, contre (CP1, CP2)",subsample,100,L1-asymptotique,40,99,1.0,1.2105777815965688e-06,0.2887624554999775
+poc_vectors,"V1 : gras ~ 5 composantes, contre (CP1, CP2)",subsample,100,L1-permutation,40,99,1.0,0.01,12.375157052500072
+poc_vectors,"V1 : gras ~ 5 composantes, contre (CP1, CP2)",shuffled,100,dCov,40,99,0.025,0.535,0.0043419884999593705
+poc_vectors,"V1 : gras ~ 5 composantes, contre (CP1, CP2)",shuffled,100,HSIC,40,99,0.05,0.485,0.0024541470000940535
+poc_vectors,"V1 : gras ~ 5 composantes, contre (CP1, CP2)",shuffled,100,HHG,40,99,0.025,0.485,0.15581508000002486
+poc_vectors,"V1 : gras ~ 5 composantes, contre (CP1, CP2)",shuffled,100,L1-asymptotique,40,99,0.025,0.45090748739982,0.2784561505000056
+poc_vectors,"V1 : gras ~ 5 composantes, contre (CP1, CP2)",shuffled,100,L1-permutation,40,99,0.125,0.375,12.023879411999928

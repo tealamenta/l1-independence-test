@@ -1,0 +1,43 @@
+experiment,case,kind,n,test,reps,n_permutations,rejection_rate,median_p_value,p_value,seconds_per_test,statistic
+poc_models,brut : gras / protéines,full,215,Pearson,1,999,1.0,1.9611867725238598e-64,1.9611867725238598e-64,0.0017016020000255594,
+poc_models,brut : gras / protéines,full,215,Spearman,1,999,1.0,2.498260385739563e-66,2.498260385739563e-66,0.0010969140000156585,
+poc_models,brut : gras / protéines,full,215,dCov,1,999,1.0,0.001,0.001,5.1975895659999765,
+poc_models,brut : gras / protéines,full,215,HSIC,1,999,1.0,0.001,0.001,0.06697391400001607,
+poc_models,brut : gras / protéines,full,215,HHG,1,999,1.0,0.001,0.001,8.01787351500002,
+poc_models,brut : gras / protéines,full,215,L1-asymptotique,1,999,1.0,7.892840516557188e-127,7.892840516557188e-127,0.002620574999980363,23.9276675713406
+poc_models,brut : gras / protéines,full,215,L1-permutation,1,999,1.0,0.001,0.001,0.4797724779999726,
+poc_models,M1 : protéines ~ gras,full,215,Pearson,1,999,0.0,0.9999999999999871,0.9999999999999871,0.0016086159999986194,
+poc_models,M1 : protéines ~ gras,full,215,Spearman,1,999,0.0,0.3024000268289136,0.3024000268289136,0.0012798729999872194,
+poc_models,M1 : protéines ~ gras,full,215,dCov,1,999,1.0,0.049,0.049,5.5611147799999685,
+poc_models,M1 : protéines ~ gras,full,215,HSIC,1,999,1.0,0.004,0.004,0.05702946700000666,
+poc_models,M1 : protéines ~ gras,full,215,HHG,1,999,1.0,0.001,0.001,7.994089082000016,
+poc_models,M1 : protéines ~ gras,full,215,L1-asymptotique,1,999,1.0,1.639295514552295e-06,1.639295514552295e-06,0.005302707999987888,4.652547550028354
+poc_models,M1 : protéines ~ gras,full,215,L1-permutation,1,999,1.0,0.001,0.001,1.0614446040000303,
+poc_models,M2 : protéines ~ gras + gras²,full,215,Pearson,1,999,0.0,0.9999999999999406,0.9999999999999406,0.00046261599999297687,
+poc_models,M2 : protéines ~ gras + gras²,full,215,Spearman,1,999,0.0,0.5996703478412436,0.5996703478412436,0.0005098480000356176,
+poc_models,M2 : protéines ~ gras + gras²,full,215,dCov,1,999,1.0,0.046,0.046,0.12475389799999448,
+poc_models,M2 : protéines ~ gras + gras²,full,215,HSIC,1,999,1.0,0.003,0.003,0.06621282600002587,
+poc_models,M2 : protéines ~ gras + gras²,full,215,HHG,1,999,1.0,0.001,0.001,8.269753561000016,
+poc_models,M2 : protéines ~ gras + gras²,full,215,L1-asymptotique,1,999,1.0,9.243215037620658e-07,9.243215037620658e-07,0.006611426999995729,4.769303136476809
+poc_models,M2 : protéines ~ gras + gras²,full,215,L1-permutation,1,999,1.0,0.001,0.001,1.3206722209999953,
+poc_models,M3 : eau / (100 - gras) constant,full,215,Pearson,1,999,0.0,0.5589600617226447,0.5589600617226447,0.0008065370000167604,
+poc_models,M3 : eau / (100 - gras) constant,full,215,Spearman,1,999,0.0,0.7148330921580117,0.7148330921580117,0.000803629000017736,
+poc_models,M3 : eau / (100 - gras) constant,full,215,dCov,1,999,0.0,0.218,0.218,0.1078825330000086,
+poc_models,M3 : eau / (100 - gras) constant,full,215,HSIC,1,999,0.0,0.198,0.198,0.05725653700000066,
+poc_models,M3 : eau / (100 - gras) constant,full,215,HHG,1,999,1.0,0.003,0.003,7.442511102999958,
+poc_models,M3 : eau / (100 - gras) constant,full,215,L1-asymptotique,1,999,1.0,2.713422531731823e-06,2.713422531731823e-06,0.004772595000019919,4.5475716379037285
+poc_models,M3 : eau / (100 - gras) constant,full,215,L1-permutation,1,999,1.0,0.001,0.001,1.126051848999964,
+poc_models,M4 : gras ~ 5 composantes du spectre,full,215,Pearson,1,999,0.0,0.9999999999999768,0.9999999999999768,0.0004970760000446717,
+poc_models,M4 : gras ~ 5 composantes du spectre,full,215,Spearman,1,999,1.0,2.170738046785143e-07,2.170738046785143e-07,0.0005699540000136949,
+poc_models,M4 : gras ~ 5 composantes du spectre,full,215,dCov,1,999,1.0,0.001,0.001,0.13041706899997507,
+poc_models,M4 : gras ~ 5 composantes du spectre,full,215,HSIC,1,999,1.0,0.001,0.001,0.06782769599999483,
+poc_models,M4 : gras ~ 5 composantes du spectre,full,215,HHG,1,999,1.0,0.001,0.001,7.592210105999982,
+poc_models,M4 : gras ~ 5 composantes du spectre,full,215,L1-asymptotique,1,999,1.0,6.100196934626163e-26,6.100196934626163e-26,0.007282580999969923,10.467355340710846
+poc_models,M4 : gras ~ 5 composantes du spectre,full,215,L1-permutation,1,999,1.0,0.001,0.001,1.8239598609999916,
+poc_models,M5 : gras ~ 20 composantes du spectre,full,215,Pearson,1,999,0.0,0.9999999999965263,0.9999999999965263,0.0005270720000112306,
+poc_models,M5 : gras ~ 20 composantes du spectre,full,215,Spearman,1,999,1.0,2.8727372458109623e-05,2.8727372458109623e-05,0.000629226999990351,
+poc_models,M5 : gras ~ 20 composantes du spectre,full,215,dCov,1,999,1.0,0.001,0.001,0.11420643799999652,
+poc_models,M5 : gras ~ 20 composantes du spectre,full,215,HSIC,1,999,1.0,0.001,0.001,0.061234061999982714,
+poc_models,M5 : gras ~ 20 composantes du spectre,full,215,HHG,1,999,1.0,0.001,0.001,7.992543243,
+poc_models,M5 : gras ~ 20 composantes du spectre,full,215,L1-asymptotique,1,999,1.0,7.816738986473416e-22,7.816738986473416e-22,0.008098264000011568,9.530627886204513
+poc_models,M5 : gras ~ 20 composantes du spectre,full,215,L1-permutation,1,999,1.0,0.001,0.001,2.0191274210000074,
