@@ -1,0 +1,210 @@
+# Notes d'implémentation
+
+Ce document relie chaque formule de l'article au code, et liste les points
+que l'article ne précise pas, avec le choix fait ici. Il est écrit pour
+qu'un lecteur puisse vérifier l'implémentation ligne par ligne.
+
+Référence : N.-E. Berrahou, S. Bouzebda et L. Douge (2025), *A nonparametric
+distribution-free test of independence among continuous random vectors based
+on L1-norm*, Bernoulli 31(2), 1325-1350,
+[doi:10.3150/24-BEJ1772](https://doi.org/10.3150/24-BEJ1772).
+
+**Version suivie.** Les numéros de sections, théorèmes et remarques sont
+ceux de la version finale, lue dans arXiv:2105.02164v3 (avril 2024, version
+soumise à Bernoulli). Les versions v1-v2 de 2021 (Berrahou et Douge, *A
+nonparametric test of independence based on L1-error*) ont une autre
+numérotation, un autre choix de fenêtre et d'autres valeurs dans le
+Tableau 1 ; ce qui en vient est signalé comme « preprint de 2021 ». Le PDF
+de la revue et son supplément n'ont pas été relus : ils peuvent différer à
+la marge de la v3.
+
+## 1. Correspondance formules → code
+
+| Article | Formule | Code |
+|---|---|---|
+| Sect. 2 | `f_n(x) = (n h^d)^-1 Σ_i Π_l K_l((x_l - X_i^l)/h)` | `core.l1_components`, variable `joint` |
+| Sect. 2 | `f_{n,l}(x_l) = (n h^{d_l})^-1 Σ_i K_l((x_l - X_i^l)/h)` | `product` (produit des marginales) |
+| Sect. 2, (2.1) ; Sect. 3 | `V_n(C) = ∫_C |f_n - Π_l f_{n,l}|` | `v_n` |
+| Rem. 2.1 | fenêtre vectorielle `h_n = (h^(1), ..., h^(d))`, `h^d` remplacé par `Π_k h^(k)` | `bandwidths` |
+| Sect. 3 | `v̂_{n,l} = (n h^{2 d_l})^-1 Σ_i K_l^2(·)` | `v_hat` |
+| Sect. 3 | `g_{n,l} = (n (n-1) h^{2 d_l})^-1 Σ_{i≠j} K_l(·) K_l(·)` | `g_hat` |
+| Sect. 3 | `L̂_n = Π v̂_l - Σ_l v̂_l Π_{j≠l} g_j + (p-1) Π g_l` | `l_hat` |
+| Sect. 3, (3.1) | `a_n(C) = E|Z| ∫_C sqrt(L̂_n)`, `E|Z| = sqrt(2/π)` | `a_n` |
+| Th. 3.1, Rem. 3.1 | `σ² = K̃ ∫ φ(ρ(t)) dt`, `φ(r) = (2/π)(r arcsin r + sqrt(1-r²) - 1)` | `variance.sigma_squared_uniform`, `variance.phi` |
+| Sect. 3 | `T_n(C) = (sqrt(n) V_n(C) - a_n(C)) / σ` | `statistic` |
+| Th. 3.2 | rejeter si `T_n > z_{1-α}` | `l1_independence_test(method="asymptotic")` |
+| Sect. 6 | noyau uniforme `1{|u| ≤ 1/2}` ; `C = Π_k [min X_k - h_k/2, max X_k + h_k/2]` | `core._cells`, `core._grid` |
+| Sect. 5 | fenêtre par la méthode combinatoire de Devroye et Lugosi (2001) | **non implémenté** |
+| preprint 2021, Sect. 3.1 | critère leave-one-out pour la fenêtre | `bandwidth.select_bandwidths_loo` |
+
+Non implémentés non plus : les alternatives locales (Section 4, résultat
+théorique) et les variantes pondérées ou `L_q` de la Remarque 3.3.
+
+## 2. Calcul exact des intégrales
+
+Avec le noyau uniforme `K(u) = 1{|u| ≤ 1/2}` (Section 6 de l'article) et une
+fenêtre par coordonnée, tous les estimateurs sont constants par morceaux sur
+la grille formée par les points `X_ik ± h_k / 2`. Les intégrales `V_n` et
+`a_n` sont donc des sommes finies exactes sur les cellules de cette grille,
+sans quadrature numérique ni erreur de discrétisation.
+
+Pour le noyau indicateur, `K² = K`, donc `Σ_i K_i² = c` et
+`Σ_{i≠j} K_i K_j = c (c - 1)`, où `c` est le nombre de points dont la fenêtre
+contient la cellule.
+
+Le nombre `c` est obtenu pour toutes les cellules à la fois : la fenêtre de
+chaque observation est un pavé de cellules, on ajoute `±1` à ses `2^d` coins
+puis on prend les sommes cumulées le long de chaque axe. Le coût est
+proportionnel au nombre de cellules, `(2n)^d` au plus.
+
+Contrôles (dans `tests/test_core.py`) :
+
+* `test_exact_integrals_match_brute_force_grid` recalcule `V_n` et `a_n`
+  directement à partir des définitions de l'article, point par point, sur
+  une grille fine de 500 × 500 ;
+* `test_exact_integrals_with_three_coordinates` fait le même calcul, exact
+  cette fois (au centre de chaque cellule), pour `dims = (1, 1, 1)`,
+  `(2, 1)` et `(1, 2)` : il couvre le terme `(p - 1) Π g` et les blocs de
+  dimension 2 ;
+* `test_asymptotic_calibration_on_uniform_data` vérifie que `T_n` est proche
+  d'une loi `N(0, 1)` sur des données uniformes (n = 200).
+
+## 3. Calcul de σ²
+
+Pour le noyau uniforme, `||K||_2² = 1` et `ρ(t) = Π_k (1 - |t_k|)` sur
+`[-1, 1]^d`. Comme `φ(0) = 0`, intégrer sur le support de `ρ` revient à
+intégrer sur la boule unité de la norme sup. Par symétrie,
+
+    σ² = 2^d ∫_{[0,1]^d} φ(v_1 ··· v_d) dv.
+
+Le produit `W` de `d` variables uniformes indépendantes a pour densité
+`(-log w)^{d-1} / (d-1)!`, ce qui ramène l'intégrale à une seule dimension.
+
+Contrôles (dans `tests/test_variance.py`) :
+
+* `d = 1` : forme fermée `σ² = 3/2 - 4/π ≈ 0,2268` ;
+* `d = 2, 3` : accord avec une quadrature de Gauss-Legendre directe en
+  dimension `d` ;
+* `φ(r)` : accord avec la covariance de Monte-Carlo
+  `Cov(|sqrt(1-r²) Z1 + r Z2|, |Z2|)` ;
+* `φ(1) = 1 - 2/π = Var|Z|`.
+
+## 4. Ce que l'article fixe, ce qu'il laisse ouvert, et les choix faits ici
+
+1. **Noyau, ensemble `C`, fenêtre vectorielle : ce sont les choix de
+   l'article.** Dans la Section 6, les auteurs utilisent le noyau uniforme,
+   une fenêtre par coordonnée (Remarque 2.1) et estiment `C` par le pavé
+   `Π_k [min X_k - h_k/2, max X_k + h_k/2]`, celui du code. Sur ce pavé,
+   `∫ f_{n,l} = 1` exactement et `V_n(C) = V_n`.
+2. **Intégration.** Les auteurs intègrent numériquement (algorithme `suave`
+   du paquet R `cubature`, code R non publié). Ici l'intégrale est exacte.
+3. **Fenêtre : écart avec l'article.** L'article choisit le vecteur de
+   fenêtres par la méthode combinatoire de Devroye et Lugosi (Section 5),
+   sans en donner les réglages (classe de fenêtres, taille `m` du
+   sous-échantillon). Cette méthode n'est pas implémentée. Par défaut,
+   `h_k = c · s_k · n^{-1/(3d+1)}` avec `s_k` l'écart-type empirique et
+   `c = 1` : le taux vérifie les conditions du Théorème 3.1 (Remarque 3.1 :
+   tout taux `n^{-ϑ}` avec `0 < ϑ < 1/(3d)`), et le choix rend le test
+   invariant par changement d'échelle de chaque coordonnée (testé). Les
+   niveaux et puissances obtenus ici ne sont donc pas ceux d'une
+   reproduction à l'identique.
+4. **Critère leave-one-out : preprint de 2021 seulement.** Le module
+   `bandwidth.py` implémente le critère de la Section 3.1 des versions
+   v1-v2, absent de la version publiée. Le preprint impose plus de 10 et
+   moins de `n - 1` voisins pour chaque observation, ce qui est impossible
+   pour les points extrêmes d'un échantillon. La contrainte est appliquée
+   point par point, sur la fenêtre du noyau : les observations qui ne la
+   vérifient pas sont exclues du critère, et une fenêtre est admissible si
+   au moins la moitié des observations la vérifient. La grille de recherche
+   (`c` de 0,5 à 3 par pas de 0,1) est un choix d'implémentation. Par défaut
+   la constante est commune à toutes les coordonnées ; avec
+   `per_coordinate=True`, on part de la meilleure constante commune puis on
+   optimise la constante de chaque coordonnée à tour de rôle. L'étude compte
+   les échantillons sans fenêtre admissible (colonne `fallbacks`) : il n'y
+   en a aucun.
+5. **Valeurs négatives de `L̂_n`.** `L̂_n` estime une variance mais peut être
+   négatif à distance finie ; il est tronqué à 0 avant la racine carrée.
+6. **Facteur `Π_l ∫_{C_l} f_l` dans la variance.** Les preuves du preprint
+   de 2021 (ses Lemmes 6 et 11) font apparaître ce facteur, que la
+   statistique `T_n` omet. Avec le pavé ci-dessus, il vaut 1 pour les
+   estimateurs. Ce point n'a pas été revérifié dans le supplément de la
+   version publiée.
+7. **Lignes « Indep = Yes » du Tableau 1.** L'article dit suivre Heller et
+   al. (2013) et Fan et al. (2017) sans décrire la construction. Ici `X`
+   vient d'un échantillon du modèle et `Y` d'un second échantillon
+   indépendant, dont les valeurs sont mélangées (plusieurs modèles
+   construisent `X` sur une grille fixe, si bien que la loi de `Y_i` dépend
+   de `i`).
+
+## 5. Ajout par rapport à l'article : calibration par permutation
+
+`method="permutation"` calcule la même statistique `T_n` sur des échantillons
+où les lignes de chaque bloc (sauf le premier) sont permutées
+indépendamment, et renvoie `p = (1 + #{T* ≥ T}) / (1 + B)`. Sous
+l'indépendance, ce test a un niveau exact à distance finie, à condition que
+les fenêtres ne dépendent que des lois marginales (c'est le cas de la règle
+par défaut, mais pas de la fenêtre leave-one-out, qui dépend de la loi
+jointe). Cette option n'est pas dans l'article ; elle est fournie comme
+référence pour juger la calibration asymptotique.
+
+Les estimateurs marginaux et le centrage `a_n` ne dépendent pas de
+l'appariement des blocs : ils sont calculés une fois, et seul l'estimateur
+joint est recalculé pour chaque permutation.
+
+## 6. Modèles de simulation
+
+* Section 6 de l'article (`models.py`) : IndNorm, `X2 = X1 Z`, sinusoïdal
+  (ii), disque (iii) et hétéroscédastique (iv). Le réglage (v)
+  (corrélation gaussienne, n = 100) n'est pas implémenté.
+* Exemples de Heller, Heller et Gorfine (2013) du Tableau 1 : 4 Clouds, W,
+  Parabola, 2 Parabolas, Circle, Diamond. L'article renvoie à cette
+  référence et à Fan et al. (2017) ; ils sont transcrits ici de la fonction
+  `hhg.example.datagen` du paquet R `HHG`, écrit par les auteurs du test
+  HHG. **Attention :** dans ce paquet, « 4 Clouds » (`4indclouds`) est un
+  exemple où `X` et `Y` sont indépendantes. L'article rapporte une
+  puissance de 1 sur sa ligne « 4 Clouds, No » ; il utilise donc une autre
+  définition, à chercher dans Fan et al. (2017).
+* Les deux modèles GEV ne sont pas implémentés : l'article donne leur
+  structure (`X1 = W + N1`, `X2 = X1 + T + N2` ; `X1 = W + N1`,
+  `X2 = 3W + N2`, bruits `N(0, 0,2²)`) mais renvoie à Fan et al. (2017)
+  pour les lois de Weibull et de Fréchet.
+* Au-delà de l'article, deux modèles à trois coordonnées :
+  `radial_noise` (`dims = (2, 1)`) et `pairwise_independent_triple`
+  (`dims = (1, 1, 1)`, variables indépendantes deux à deux mais pas
+  mutuellement).
+
+## 7. Tests concurrents
+
+Distance covariance (paquet `dcor`), HSIC (noyaux gaussiens, heuristique de
+la médiane) et HHG (somme des khi-deux de Heller et al., distances
+euclidiennes, comme `hhg.test` du paquet R). La statistique HHG est codée
+ici en `O(n² log n)` avec un arbre de Fenwick, compilée par `numba`, et
+vérifiée contre sa définition (y compris avec des ex æquo). Tous sont
+calibrés par permutation. L'article compare aussi le test `L2` de
+Rosenblatt, Mintav et les mesures `R_n`, `S_n`, `Q*_n` de Jin et Matteson ;
+ils ne sont pas implémentés.
+
+## 8. Protocole de l'étude
+
+Comme dans la Section 6 de l'article : Tableau 1 à n = 50, niveau 5 %, 1000
+répétitions, 199 permutations (200 dans l'article). Exceptions, pour le
+temps de calcul : l'expérience à trois coordonnées (300 répétitions ;
+permutation à n = 50, 100 répétitions, 99 permutations) et HHG, calculé
+pour le Tableau 1 seulement.
+
+## 9. Ce que l'étude apprend sur la calibration asymptotique
+
+* Sur des données uniformes, `T_n` est centré, son écart-type vaut 0,82 à
+  0,94 pour n de 50 à 800, et le niveau est de 4 à 5 % (pour `c ≤ 1,5`).
+* Sur des données normales, l'écart-type passe de 0,75 (n = 50) à 0,90
+  (n = 800) et le niveau reste entre 1 et 4 %. L'article observe le même
+  phénomène : son Tableau 1 donne un niveau de 0,023 sur IndNorm et de
+  0,025 sur `X2 = X1 Z` indépendant. Avec `c = 1` s'ajoute un
+  biais négatif (moyenne de `T_n` de -0,15 à -0,37) qui ne diminue pas
+  jusqu'à n = 800 : dans les queues, les cellules contiennent trop peu de
+  points pour l'approximation normale, et `a_n` surestime `sqrt(n) E V_n`.
+  Rogner l'ensemble `C` au centre de la distribution supprime ce biais
+  (essai hors étude), au prix du facteur du point 4.6.
+* En dimension 3 et n = 100, ce biais domine avec `c = 1` (moyenne de `T_n`
+  de -2 à -10) : il faut une fenêtre plus large (`c = 2`) ou la calibration
+  par permutation.

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "l1indep"
+version = "0.1.0"
+description = "Python implementation of the L1-norm test of independence of Berrahou, Bouzebda and Douge (2025)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Mohammed Horache" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+experiments = ["dcor>=0.6", "numba>=0.57", "pandas>=2.0", "matplotlib>=3.7"]
+dev = ["pytest>=7", "ruff>=0.5", "pycodestyle>=2.11"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 79
+target-version = "py310"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "B", "UP", "D"]
+ignore = ["D105", "D107"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+"scripts/*" = ["D103"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
