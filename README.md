@@ -29,7 +29,7 @@ Les numéros de théorèmes et de sections sont ceux de la version finale
 | Intégration | Exacte ici ; numérique (`suave`) dans l'article |
 | Choix de fenêtre par la méthode combinatoire de Devroye et Lugosi (Section 5) | **Non implémenté** : règle `c · s_k · n^{-1/(3d+1)}` à la place |
 | Critère leave-one-out | Celui du preprint de 2021 (arXiv v1-v2), abandonné dans la version publiée ; fourni pour comparaison |
-| Tableau 1 | 15 lignes sur 19 (sans les modèles GEV) ; 3 des 8 concurrents |
+| Tableau 1 | 15 lignes sur 19 (sans les modèles GEV, dont les paramètres ne sont pas publiés) ; 3 des 8 concurrents |
 | Calibration par permutation, cas à trois coordonnées | Ajouts, hors article |
 
 ## Ce que contient le dépôt
@@ -41,7 +41,7 @@ src/l1indep/
   bandwidth.py     critère leave-one-out du preprint de 2021 (hors version publiée)
   models.py        modèles de simulation : Section 6, exemples de Heller et al., cas vectoriels
   competitors.py   tests de référence : distance covariance, HSIC, HHG, L1 sur histogramme (2010)
-tests/             70 tests (formules, intégration exacte, invariances, niveau)
+tests/             71 tests (formules, intégration exacte, invariances, niveau)
 scripts/           étude de Monte-Carlo et preuve de concept sur données réelles
 results/           résultats CSV
 data/              jeu de données Tecator (avec sa note de permission)
@@ -102,10 +102,10 @@ Puissance (lignes « Indep = No ») :
 
 | Modèle | L1 article | L1 `c = 1` | L1 LOO | L1 permutation | HSIC | HHG | dCov |
 |---|---|---|---|---|---|---|---|
-| W | 1 | 1,000 | 1,000 | 1,000 | 1,000 | 1,000 | 0,749 |
-| Parabola | 0,972 | 0,899 | 0,989 | 0,923 | 0,992 | 0,995 | 0,957 |
-| 2 Parabolas | 0,996 | 1,000 | 1,000 | 1,000 | 1,000 | 1,000 | 0,285 |
-| Circle | 1 | 0,999 | 0,984 | 0,999 | 0,821 | 0,978 | 0,000 |
+| W | 1 | 1,000 | 0,996 | 1,000 | 0,986 | 0,997 | 0,915 |
+| Parabola | 0,972 | 0,835 | 0,966 | 0,886 | 0,956 | 0,974 | 0,914 |
+| 2 Parabolas | 0,996 | 1,000 | 0,999 | 0,999 | 0,995 | 1,000 | 0,375 |
+| Circle | 1 | 0,998 | 0,983 | 0,998 | 0,878 | 0,965 | 0,087 |
 | Y = Xε | 0,892 | 0,811 | 0,938 | 0,950 | 0,957 | 0,991 | 0,664 |
 | Diamond | 0,473 | 0,259 | 0,390 | 0,360 | 0,548 | 0,665 | 0,041 |
 
@@ -115,10 +115,10 @@ Niveau (indépendance) :
 |---|---|---|---|---|
 | IndNorm | 0,023 | 0,010 | 0,021 | 0,046 |
 | Y = Xε (marges) | 0,025 | 0,006 | 0,010 | 0,057 |
-| W | 0,058 | 0,045 | 0,044 | 0,047 |
-| Parabola | 0,041 | 0,029 | 0,024 | 0,044 |
-| 2 Parabolas | 0,032 | 0,031 | 0,036 | 0,046 |
-| Circle | 0,055 | 0,035 | 0,035 | 0,049 |
+| W | 0,058 | 0,039 | 0,039 | 0,046 |
+| Parabola | 0,041 | 0,037 | 0,027 | 0,049 |
+| 2 Parabolas | 0,032 | 0,030 | 0,036 | 0,046 |
+| Circle | 0,055 | 0,035 | 0,047 | 0,046 |
 | Diamond | 0,033 | 0,029 | 0,022 | 0,044 |
 | 4 Clouds | 0,055 | 0,047 | 0,088 | 0,051 |
 
@@ -129,9 +129,11 @@ Niveau (indépendance) :
   ici (0,26 à 0,41 contre 0,473) ; la fenêtre, qui n'est pas celle de
   l'article, est l'explication la plus plausible.
 * **Les tests concurrents retrouvent les valeurs de l'article** à quelques
-  points près (Diamond : HHG 0,665 contre 0,643 ; HSIC 0,548 contre 0,510
-  pour dHSIC). Seul écart notable : la distance covariance sur W (0,75
-  contre 0,915).
+  points près (distance covariance sur W : 0,915 contre 0,915 ; sur Circle :
+  0,087 contre 0,076 ; HHG sur Diamond : 0,665 contre 0,643). Cet accord
+  demande de tirer la variable latente des exemples de Heller et al.
+  uniformément, comme le font Fan et al. (2017) que l'article suit, et non
+  sur la grille régulière du paquet `HHG` (qui donne 0,75 et 0).
 * Le test L1 est nettement plus puissant que la distance covariance et HSIC
   pour les dépendances locales ou oscillantes (modèles sinusoïdal et du
   disque), comme dans la Figure 1 de l'article.
@@ -142,18 +144,21 @@ Niveau (indépendance) :
   son écart-type n'atteint 1 que lentement (0,75 à n = 50 et 0,90 à n = 800
   sur données normales ; 0,82 à 0,94 sur données uniformes, où le niveau
   est de 4 à 5 % dès n = 50).
-* **« 4 Clouds »** est un exemple *indépendant* dans le paquet R `HHG` ;
-  tous les tests y rejettent à environ 5 %. L'article rapporte une puissance
-  de 1 sur cette ligne : il utilise une autre définition, à chercher dans
-  Fan et al. (2017), qu'il cite pour ces exemples.
+* **« 4 Clouds » reste inexpliqué** : c'est un exemple *indépendant* dans
+  le paquet R `HHG` comme dans Fan et al. (2017), et tous les tests y
+  rejettent à environ 5 %. L'article rapporte une puissance de 1 sur cette
+  ligne, sans que sa définition figure dans l'une ou l'autre référence.
 * **La fenêtre leave-one-out du preprint est libérale sur certains modèles**
   (9 % sur 4 Clouds, 9 % sur le disque à θ = 0, n = 200), car elle dépend
   de la loi jointe.
 * **Face au test L1 sur histogramme de Gretton et Györfi (2010)** (ajout,
   hors article), le test à noyau est nettement plus puissant avec les
-  règles asymptotiques publiées : 0,81 contre 0,27 sur Y = Xε, 1,00 contre
-  0,63 sur W, 0,84 contre 0,01 sur le sinusoïdal de fréquence 3. La règle
-  de 2010 a un niveau de 0,1 à 0,7 %.
+  règles asymptotiques publiées, même en donnant à l'ancien test son
+  meilleur découpage : 0,81 contre 0,27 sur Y = Xε, 0,84 contre 0,41 sur
+  Parabola, 0,84 contre 0,36 sur le sinusoïdal de fréquence 3. À calibration
+  égale (permutation), il reste devant sur Y = Xε et Diamond, et de peu
+  ailleurs. La règle de 2010 a un niveau de 0,1 à 0,8 %, et le bon
+  découpage change d'un modèle à l'autre.
 * **En dimension 3** (au-delà de l'article), la règle asymptotique avec
   `c = 1` ne rejette jamais à n = 100 ; avec `c = 2` ou par permutation, le
   test détecte une dépendance mutuelle entre trois variables indépendantes
@@ -171,8 +176,9 @@ ses résidus sont indépendants des covariables ; pour un modèle linéaire, la
 corrélation de Pearson vaut zéro par construction et ne peut rien dire.
 
 p-valeurs sur l'échantillon complet (n = 215, 999 permutations). « L1
-histogramme » est le test L1 antérieur de Gretton et Györfi (2010), « L1
-noyau » celui de l'article, tous deux avec leur règle asymptotique :
+histogramme » est le test L1 antérieur de Gretton et Györfi (2010), avec 4
+intervalles par coordonnée ; « L1 noyau » celui de l'article ; tous deux
+avec leur règle asymptotique :
 
 | Modèle testé | Pearson | Spearman | dCov | HSIC | HHG | L1 histogramme (2010) | L1 noyau (article) | L1 noyau, permutation |
 |---|---|---|---|---|---|---|---|---|
@@ -185,10 +191,13 @@ noyau » celui de l'article, tous deux avec leur règle asymptotique :
 * Le test L1 de l'article détecte des défauts de modèle invisibles pour la
   corrélation, et, sur M3, manqués aussi par la distance covariance et
   HSIC ; seul HHG fait jeu égal.
-* **Il fait beaucoup mieux que le test L1 sur histogramme de 2010**, qui ne
-  rejette ni M1 ni M3 et ne détecte le défaut que dans 0 à 2,5 % des
-  sous-échantillons (jusqu'à 28 % une fois calibré par permutation), contre
-  98 à 100 % pour le test à noyau à n = 150.
+* **Il fait mieux que le test L1 sur histogramme de 2010, et sans réglage
+  à trouver.** Le résultat de l'ancien test dépend fortement du nombre
+  d'intervalles, sans régularité (M3 est détecté avec 3 ou 6 intervalles,
+  pas avec 4 ni 8). Même à son meilleur découpage, choisi après coup, il
+  détecte le défaut dans 40 à 46 % des sous-échantillons de taille 150 avec
+  sa règle de 2010 (81 à 88 % par permutation), contre 98 à 100 % pour le
+  test à noyau.
 * La règle asymptotique donne une p-valeur en quelques millisecondes, sans
   rééchantillonnage (HHG : 8 secondes avec 999 permutations) ; elle est en
   contrepartie moins sensible que la version par permutation.

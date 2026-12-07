@@ -129,12 +129,11 @@ Contrôles (dans `tests/test_variance.py`) :
    statistique `T_n` omet. Avec le pavé ci-dessus, il vaut 1 pour les
    estimateurs. Ce point n'a pas été revérifié dans le supplément de la
    version publiée.
-7. **Lignes « Indep = Yes » du Tableau 1.** L'article dit suivre Heller et
-   al. (2013) et Fan et al. (2017) sans décrire la construction. Ici `X`
-   vient d'un échantillon du modèle et `Y` d'un second échantillon
-   indépendant, dont les valeurs sont mélangées (plusieurs modèles
-   construisent `X` sur une grille fixe, si bien que la loi de `Y_i` dépend
-   de `i`).
+7. **Lignes « Indep = Yes » du Tableau 1.** L'article suit Fan et al.
+   (2017), qui disent seulement simuler des données indépendantes « en
+   gardant les mêmes lois marginales ». Ici `X` vient d'un échantillon du
+   modèle et `Y` d'un second échantillon indépendant, dont les valeurs sont
+   mélangées.
 
 ## 5. Ajout par rapport à l'article : calibration par permutation
 
@@ -157,17 +156,26 @@ joint est recalculé pour chaque permutation.
   (ii), disque (iii) et hétéroscédastique (iv). Le réglage (v)
   (corrélation gaussienne, n = 100) n'est pas implémenté.
 * Exemples de Heller, Heller et Gorfine (2013) du Tableau 1 : 4 Clouds, W,
-  Parabola, 2 Parabolas, Circle, Diamond. L'article renvoie à cette
-  référence et à Fan et al. (2017) ; ils sont transcrits ici de la fonction
-  `hhg.example.datagen` du paquet R `HHG`, écrit par les auteurs du test
-  HHG. **Attention :** dans ce paquet, « 4 Clouds » (`4indclouds`) est un
+  Parabola, 2 Parabolas, Circle, Diamond, transcrits de la fonction
+  `hhg.example.datagen` du paquet R `HHG`. L'article dit suivre aussi Fan
+  et al. (2017), qui corrigent ces exemples (leur note 1) : la variable
+  latente `x` y est tirée uniformément sur `[-1, 1]` au lieu d'être une
+  grille régulière. C'est le choix par défaut ici (`grid=True` redonne la
+  grille de `HHG`). Ce choix est confirmé par les chiffres : avec le
+  tirage uniforme, la distance covariance retrouve les valeurs de
+  l'article sur W et Circle, ce qu'elle ne fait pas avec la grille (voir
+  le notebook, section 4).
+* **« 4 Clouds » reste inexpliqué.** Dans le paquet `HHG` comme dans Fan et
+  al. (2017, Tableau 3, une seule ligne « 4 indep. clouds »), c'est un
   exemple où `X` et `Y` sont indépendantes. L'article rapporte une
-  puissance de 1 sur sa ligne « 4 Clouds, No » ; il utilise donc une autre
-  définition, à chercher dans Fan et al. (2017).
-* Les deux modèles GEV ne sont pas implémentés : l'article donne leur
-  structure (`X1 = W + N1`, `X2 = X1 + T + N2` ; `X1 = W + N1`,
-  `X2 = 3W + N2`, bruits `N(0, 0,2²)`) mais renvoie à Fan et al. (2017)
-  pour les lois de Weibull et de Fréchet.
+  puissance de 1 sur sa ligne « 4 Clouds, No » ; sa définition n'est donnée
+  dans aucune des deux références.
+* Les deux modèles GEV ne sont pas implémentés : l'article et Fan et al.
+  (2017) donnent leur structure (`X1 = W + N1`, `X2 = X1 + T + N2` ;
+  `X1 = W + N1`, `X2 = 3W + N2`) mais pas les paramètres des lois de
+  Weibull et de Fréchet, absents aussi du paquet R `IndependenceTests`.
+  Les deux textes diffèrent en outre sur le bruit du second modèle
+  (`N(0, 2²)` chez Fan et al.).
 * Au-delà de l'article, deux modèles à trois coordonnées :
   `radial_noise` (`dims = (2, 1)`) et `pairwise_independent_triple`
   (`dims = (1, 1, 1)`, variables indépendantes deux à deux mais pas

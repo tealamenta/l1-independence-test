@@ -13,7 +13,9 @@ Writes one CSV file per experiment in ``results/``:
 * ``vectors.csv``      three coordinates, ``dims = (2, 1)`` and
                        ``(1, 1, 1)`` (beyond the paper);
 * ``l1_histogram.csv`` the earlier partition-based L1 test of Gretton and
-                       Gyorfi (2010) on the same models (beyond the paper).
+                       Gyorfi (2010) on the same models (beyond the paper);
+* ``l1_histogram_bins.csv``  the same test with 2, 3, 6 and 8 bins per
+                       coordinate instead of 4.
 
 The protocol follows Section 6 of the paper: Table 1 at n = 50, level
 5 %, 1000 replications and 199 permutations for the tests calibrated by
@@ -107,7 +109,7 @@ TABLE1 = [
 def sample(task: dict, rng: np.random.Generator) -> np.ndarray:
     """Draw one sample for ``task``."""
     _, generator = GENERATORS[task["model"]]
-    in_table1 = task["experiment"] in ("table1", "l1_histogram") and (
+    in_table1 = task["experiment"].startswith(("table1", "l1_histogram")) and (
         task["model"] in dict(TABLE1)
     )
     if in_table1 and task["indep"] == "Yes":
@@ -155,13 +157,14 @@ def decide(method: str, x: np.ndarray, dims, rng, n_perm: int) -> tuple:
             random_state=rng,
         )
         return result.reject, math.nan, False
-    if method in ("L1-hist-asymptotic", "L1-hist-permutation") and (
-        len(dims) == 2
-    ):
+    if method.startswith("L1-hist-") and len(dims) == 2:
+        # "L1-hist-asymptotic" (4 bins) or "L1-hist-permutation-k6".
+        name, _, bins = method.removeprefix("L1-hist-").partition("-k")
         p = l1_partition_test(
             x[:, :first],
             x[:, first:],
-            method=method.removeprefix("L1-hist-"),
+            n_bins=int(bins) if bins else 4,
+            method=name,
             n_permutations=n_perm,
             random_state=rng,
         )
@@ -316,6 +319,19 @@ def build_tasks(scale: float, n_perm: int) -> list[dict]:
                 null = model != "sinusoidal" and a == 0
                 indep = "Yes" if null else "No"
                 add("l1_histogram", model, indep, a, 200, method, 1000)
+
+    # Same test with other numbers of bins per coordinate (4 above), so
+    # that it is compared at its best setting.
+    for bins in (2, 3, 6, 8):
+        for method in hist:
+            name = f"{method}-k{bins}"
+            add("l1_histogram_bins", "IndNorm", "Yes", 0, 50, name, 1000)
+            for model, n in TABLE1:
+                add("l1_histogram_bins", model, "No", 0, n, name, 1000)
+            for a in curves["sinusoidal"]:
+                add(
+                    "l1_histogram_bins", "sinusoidal", "No", a, 200, name, 1000
+                )
 
     seeds = np.random.SeedSequence(20261204).spawn(len(tasks))
     for task, seed in zip(tasks, seeds, strict=True):

@@ -6,17 +6,19 @@ whose two columns are the two univariate blocks (``dims = (1, 1)``).
 * Models of Section 6 of the paper: IndNorm, ``Y = X * eps`` and the
   settings (ii)-(iv).
 * The six examples of Heller, Heller and Gorfine (2013) used in Table 1
-  of the paper.  The paper refers to that article for their definition;
-  they are transcribed here from ``hhg.example.datagen`` in the R package
-  ``HHG`` written by the same authors.
+  of the paper.  They are transcribed from ``hhg.example.datagen`` in the
+  R package ``HHG`` written by the same authors, with the correction of
+  Fan et al. (2017, footnote 1), which the paper follows: the latent
+  variable ``x`` is drawn uniformly on ``[-1, 1]`` instead of being an
+  even grid (``grid=True`` gives the original ``HHG`` design).
 * Two models with more than two coordinates, which go beyond the paper
   (its simulations are all bivariate).
 
-The two GEV models of Table 1 are left out: the paper gives their
-structure but refers to Fan et al. (2017) for the parameters of the
-Weibull and Frechet variables.  The paper's "4 Clouds, dependent" row
-(power 1) cannot be the ``HHG`` example below, in which X and Y are
-independent; its definition is to be taken from the same reference.
+The two GEV models of Table 1 are left out: neither the paper nor Fan et
+al. (2017) gives the parameters of the Weibull and Frechet variables.
+The paper's "4 Clouds, dependent" row (power 1) is unexplained: in the
+``HHG`` package and in Fan et al. (2017) alike, the four clouds are an
+example where X and Y are independent.
 """
 
 from __future__ import annotations
@@ -150,6 +152,17 @@ def heteroscedastic(
     return np.column_stack([x, np.abs(x) ** rho * eps])
 
 
+def _latent(n: int, rng: np.random.Generator, grid: bool) -> np.ndarray:
+    """Latent variable of the Heller et al. examples on ``[-1, 1]``.
+
+    Uniform draws by default, as in Fan et al. (2017); an even grid, as in
+    the R package ``HHG``, when ``grid`` is true.
+    """
+    if grid:
+        return np.linspace(-1.0, 1.0, n)
+    return rng.uniform(-1.0, 1.0, size=n)
+
+
 def four_clouds(
     n: int, random_state: int | np.random.Generator | None = None
 ) -> np.ndarray:
@@ -165,30 +178,37 @@ def four_clouds(
 
 
 def two_parabolas(
-    n: int, random_state: int | np.random.Generator | None = None
+    n: int,
+    random_state: int | np.random.Generator | None = None,
+    *,
+    grid: bool = False,
 ) -> np.ndarray:
     """Sample the "2 Parabolas" example of Heller et al. (2013).
 
-    ``x`` is an even grid on ``[-1, 1]`` and
+    ``x`` is uniform on ``[-1, 1]`` (an even grid if ``grid``) and
     ``Y = (x^2 + U / 2) * S`` with ``U ~ U(0, 1)`` and ``S = +/- 1``.
     """
     rng = _rng(random_state)
-    x = np.linspace(-1.0, 1.0, n)
+    x = _latent(n, rng, grid)
     u = rng.uniform(size=n)
     sign = rng.choice([-1.0, 1.0], size=n)
     return np.column_stack([x, (x**2 + u / 2.0) * sign])
 
 
 def w_shape(
-    n: int, random_state: int | np.random.Generator | None = None
+    n: int,
+    random_state: int | np.random.Generator | None = None,
+    *,
+    grid: bool = False,
 ) -> np.ndarray:
     """Sample the "W" example of Heller et al. (2013).
 
-    With ``x`` an even grid on ``[-1, 1]``, ``X = x + U_1 / 3`` and
+    With ``x`` uniform on ``[-1, 1]`` (an even grid if ``grid``),
+    ``X = x + U_1 / 3`` and
     ``Y = 4 ((x^2 - 1/2)^2 + U_2 / 500)``, ``U_1, U_2`` iid ``U(0, 1)``.
     """
     rng = _rng(random_state)
-    x = np.linspace(-1.0, 1.0, n)
+    x = _latent(n, rng, grid)
     u1 = rng.uniform(size=n)
     u2 = rng.uniform(size=n)
     return np.column_stack(
@@ -197,15 +217,19 @@ def w_shape(
 
 
 def parabola(
-    n: int, random_state: int | np.random.Generator | None = None
+    n: int,
+    random_state: int | np.random.Generator | None = None,
+    *,
+    grid: bool = False,
 ) -> np.ndarray:
     """Sample the "Parabola" example of Heller et al. (2013).
 
-    ``x`` is an even grid on ``[-1, 1]`` and ``Y = (x^2 + U) / 2`` with
+    ``x`` is uniform on ``[-1, 1]`` (an even grid if ``grid``) and
+    ``Y = (x^2 + U) / 2`` with
     ``U ~ U(0, 1)``.
     """
     rng = _rng(random_state)
-    x = np.linspace(-1.0, 1.0, n)
+    x = _latent(n, rng, grid)
     return np.column_stack([x, (x**2 + rng.uniform(size=n)) / 2.0])
 
 
@@ -226,15 +250,19 @@ def diamond(
 
 
 def circle(
-    n: int, random_state: int | np.random.Generator | None = None
+    n: int,
+    random_state: int | np.random.Generator | None = None,
+    *,
+    grid: bool = False,
 ) -> np.ndarray:
     """Sample the "Circle" example of Heller et al. (2013).
 
-    With ``x`` an even grid on ``[-1, 1]``, ``X = sin(pi x) + Z_1 / 8``
+    With ``x`` uniform on ``[-1, 1]`` (an even grid if ``grid``),
+    ``X = sin(pi x) + Z_1 / 8``
     and ``Y = cos(pi x) + Z_2 / 8``, ``Z_1, Z_2`` iid ``N(0, 1)``.
     """
     rng = _rng(random_state)
-    x = np.linspace(-1.0, 1.0, n)
+    x = _latent(n, rng, grid)
     noise = rng.standard_normal((n, 2)) / 8.0
     return np.column_stack([np.sin(np.pi * x), np.cos(np.pi * x)]) + noise
 
@@ -248,9 +276,9 @@ def independent_version(
 
     This gives the "Indep = Yes" rows of Table 1.  X is taken from one
     sample of ``sampler`` and Y from a second, independent one; the Y
-    values are then shuffled, because several models build X on a fixed
-    grid, so that the law of ``Y_i`` depends on ``i``.  The paper does not
-    say how its independent versions were generated.
+    values are then shuffled (needed when a model builds X on a fixed
+    grid, harmless otherwise).  Fan et al. (2017), whom the paper follows,
+    only say that the independent data keep the same marginals.
 
     Parameters
     ----------

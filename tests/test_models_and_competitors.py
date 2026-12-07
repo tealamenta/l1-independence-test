@@ -99,6 +99,15 @@ def test_heller_examples_follow_their_definition():
     assert abs(radius.mean() - 1.0) < 0.05
 
 
+def test_heller_latent_variable_is_random_unless_grid_is_asked():
+    for sampler in (two_parabolas, parabola):
+        on_grid = sampler(11, 0, grid=True)
+        np.testing.assert_allclose(on_grid[:, 0], np.linspace(-1, 1, 11))
+        random = sampler(11, 0)
+        assert np.all(np.abs(random[:, 0]) <= 1.0)
+        assert not np.allclose(np.sort(random[:, 0]), on_grid[:, 0])
+
+
 def test_independent_version_keeps_marginals_and_breaks_dependence():
     dep = circle(400, 1)
     ind = independent_version(circle, 400, 1)

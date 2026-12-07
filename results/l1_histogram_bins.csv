@@ -1,0 +1,97 @@
+experiment,model,indep,param,n,method,reps,n_permutations,rejection_rate,mc_se,seconds
+l1_histogram_bins,IndNorm,Yes,0.0,50,L1-hist-asymptotic-k2,1000,199,0.008,0.0028170906978654416,0.1
+l1_histogram_bins,4 Clouds,No,0.0,50,L1-hist-asymptotic-k2,1000,199,0.004,0.001995995991979944,0.2
+l1_histogram_bins,W,No,0.0,50,L1-hist-asymptotic-k2,1000,199,0.048,0.006759881655768835,0.2
+l1_histogram_bins,Parabola,No,0.0,50,L1-hist-asymptotic-k2,1000,199,0.014,0.003715373467095872,0.2
+l1_histogram_bins,2 Parabolas,No,0.0,50,L1-hist-asymptotic-k2,1000,199,0.011,0.003298332912245215,0.2
+l1_histogram_bins,Circle,No,0.0,50,L1-hist-asymptotic-k2,1000,199,0.0,0.0,0.2
+l1_histogram_bins,Y=X*eps,No,0.0,50,L1-hist-asymptotic-k2,1000,199,0.007,0.0026364749192814255,0.2
+l1_histogram_bins,Diamond,No,0.0,50,L1-hist-asymptotic-k2,1000,199,0.006,0.002442130217658346,0.2
+l1_histogram_bins,sinusoidal,No,1.0,200,L1-hist-asymptotic-k2,1000,199,0.999,0.0009994998749374613,0.2
+l1_histogram_bins,sinusoidal,No,2.0,200,L1-hist-asymptotic-k2,1000,199,0.007,0.0026364749192814255,0.2
+l1_histogram_bins,sinusoidal,No,3.0,200,L1-hist-asymptotic-k2,1000,199,0.006,0.002442130217658346,0.2
+l1_histogram_bins,sinusoidal,No,4.0,200,L1-hist-asymptotic-k2,1000,199,0.002,0.0014127986409959489,0.2
+l1_histogram_bins,IndNorm,Yes,0.0,50,L1-hist-permutation-k2,1000,199,0.029,0.005306505441436953,1.9
+l1_histogram_bins,4 Clouds,No,0.0,50,L1-hist-permutation-k2,1000,199,0.034,0.005730968504537431,2.1
+l1_histogram_bins,W,No,0.0,50,L1-hist-permutation-k2,1000,199,0.1,0.009486832980505138,2.2
+l1_histogram_bins,Parabola,No,0.0,50,L1-hist-permutation-k2,1000,199,0.053,0.00708456067798138,1.9
+l1_histogram_bins,2 Parabolas,No,0.0,50,L1-hist-permutation-k2,1000,199,0.023,0.004740358636221525,2.6
+l1_histogram_bins,Circle,No,0.0,50,L1-hist-permutation-k2,1000,199,0.021,0.004534203347888138,2.2
+l1_histogram_bins,Y=X*eps,No,0.0,50,L1-hist-permutation-k2,1000,199,0.037,0.005969170796685248,2.2
+l1_histogram_bins,Diamond,No,0.0,50,L1-hist-permutation-k2,1000,199,0.028,0.005216895628628198,2.3
+l1_histogram_bins,sinusoidal,No,1.0,200,L1-hist-permutation-k2,1000,199,1.0,0.0,2.4
+l1_histogram_bins,sinusoidal,No,2.0,200,L1-hist-permutation-k2,1000,199,0.028,0.005216895628628198,2.7
+l1_histogram_bins,sinusoidal,No,3.0,200,L1-hist-permutation-k2,1000,199,0.068,0.007960904471226871,2.3
+l1_histogram_bins,sinusoidal,No,4.0,200,L1-hist-permutation-k2,1000,199,0.033,0.005648982209212559,2.7
+l1_histogram_bins,IndNorm,Yes,0.0,50,L1-hist-asymptotic-k3,1000,199,0.002,0.0014127986409959489,0.2
+l1_histogram_bins,4 Clouds,No,0.0,50,L1-hist-asymptotic-k3,1000,199,0.004,0.001995995991979944,0.2
+l1_histogram_bins,W,No,0.0,50,L1-hist-asymptotic-k3,1000,199,0.789,0.012902674141432851,0.2
+l1_histogram_bins,Parabola,No,0.0,50,L1-hist-asymptotic-k3,1000,199,0.253,0.013747399754135324,0.2
+l1_histogram_bins,2 Parabolas,No,0.0,50,L1-hist-asymptotic-k3,1000,199,0.457,0.015752809273269323,0.2
+l1_histogram_bins,Circle,No,0.0,50,L1-hist-asymptotic-k3,1000,199,0.208,0.0128349522788361,0.2
+l1_histogram_bins,Y=X*eps,No,0.0,50,L1-hist-asymptotic-k3,1000,199,0.264,0.013939296969359681,0.2
+l1_histogram_bins,Diamond,No,0.0,50,L1-hist-asymptotic-k3,1000,199,0.016,0.003967870965643918,0.1
+l1_histogram_bins,sinusoidal,No,1.0,200,L1-hist-asymptotic-k3,1000,199,0.872,0.010564847372300274,0.2
+l1_histogram_bins,sinusoidal,No,2.0,200,L1-hist-asymptotic-k3,1000,199,0.031,0.0054807846153630225,0.2
+l1_histogram_bins,sinusoidal,No,3.0,200,L1-hist-asymptotic-k3,1000,199,0.005,0.0022304708023195463,0.2
+l1_histogram_bins,sinusoidal,No,4.0,200,L1-hist-asymptotic-k3,1000,199,0.005,0.0022304708023195463,0.2
+l1_histogram_bins,IndNorm,Yes,0.0,50,L1-hist-permutation-k3,1000,199,0.051,0.00695693898205238,2.0
+l1_histogram_bins,4 Clouds,No,0.0,50,L1-hist-permutation-k3,1000,199,0.037,0.005969170796685248,2.0
+l1_histogram_bins,W,No,0.0,50,L1-hist-permutation-k3,1000,199,0.964,0.005891010100144119,2.2
+l1_histogram_bins,Parabola,No,0.0,50,L1-hist-permutation-k3,1000,199,0.751,0.013674757767507255,2.2
+l1_histogram_bins,2 Parabolas,No,0.0,50,L1-hist-permutation-k3,1000,199,0.871,0.010599952830083727,2.3
+l1_histogram_bins,Circle,No,0.0,50,L1-hist-permutation-k3,1000,199,0.884,0.010126401137620413,2.1
+l1_histogram_bins,Y=X*eps,No,0.0,50,L1-hist-permutation-k3,1000,199,0.665,0.014925649064613572,1.9
+l1_histogram_bins,Diamond,No,0.0,50,L1-hist-permutation-k3,1000,199,0.14,0.010972693379476163,2.1
+l1_histogram_bins,sinusoidal,No,1.0,200,L1-hist-permutation-k3,1000,199,0.988,0.003443254274665176,2.7
+l1_histogram_bins,sinusoidal,No,2.0,200,L1-hist-permutation-k3,1000,199,0.163,0.011680368144883106,2.5
+l1_histogram_bins,sinusoidal,No,3.0,200,L1-hist-permutation-k3,1000,199,0.048,0.006759881655768835,2.5
+l1_histogram_bins,sinusoidal,No,4.0,200,L1-hist-permutation-k3,1000,199,0.058,0.007391616873188166,2.4
+l1_histogram_bins,IndNorm,Yes,0.0,50,L1-hist-asymptotic-k6,1000,199,0.001,0.0009994998749374609,0.1
+l1_histogram_bins,4 Clouds,No,0.0,50,L1-hist-asymptotic-k6,1000,199,0.002,0.0014127986409959489,0.2
+l1_histogram_bins,W,No,0.0,50,L1-hist-asymptotic-k6,1000,199,0.666,0.014914556647785411,0.2
+l1_histogram_bins,Parabola,No,0.0,50,L1-hist-asymptotic-k6,1000,199,0.375,0.015309310892394862,0.2
+l1_histogram_bins,2 Parabolas,No,0.0,50,L1-hist-asymptotic-k6,1000,199,0.858,0.011037934589405756,0.2
+l1_histogram_bins,Circle,No,0.0,50,L1-hist-asymptotic-k6,1000,199,0.727,0.014087973594523805,0.2
+l1_histogram_bins,Y=X*eps,No,0.0,50,L1-hist-asymptotic-k6,1000,199,0.266,0.013972973913952606,0.2
+l1_histogram_bins,Diamond,No,0.0,50,L1-hist-asymptotic-k6,1000,199,0.035,0.005811626278418116,0.1
+l1_histogram_bins,sinusoidal,No,1.0,200,L1-hist-asymptotic-k6,1000,199,0.885,0.010088359628799917,0.2
+l1_histogram_bins,sinusoidal,No,2.0,200,L1-hist-asymptotic-k6,1000,199,0.407,0.015535475531827147,0.2
+l1_histogram_bins,sinusoidal,No,3.0,200,L1-hist-asymptotic-k6,1000,199,0.358,0.01516034300403523,0.2
+l1_histogram_bins,sinusoidal,No,4.0,200,L1-hist-asymptotic-k6,1000,199,0.003,0.001729450779872038,0.2
+l1_histogram_bins,IndNorm,Yes,0.0,50,L1-hist-permutation-k6,1000,199,0.043,0.006414904519944158,2.0
+l1_histogram_bins,4 Clouds,No,0.0,50,L1-hist-permutation-k6,1000,199,0.046,0.006624499981130651,2.3
+l1_histogram_bins,W,No,0.0,50,L1-hist-permutation-k6,1000,199,0.957,0.006414904519944161,2.5
+l1_histogram_bins,Parabola,No,0.0,50,L1-hist-permutation-k6,1000,199,0.806,0.012504559168559281,2.2
+l1_histogram_bins,2 Parabolas,No,0.0,50,L1-hist-permutation-k6,1000,199,0.989,0.0032983329122452166,2.2
+l1_histogram_bins,Circle,No,0.0,50,L1-hist-permutation-k6,1000,199,0.978,0.004638534251247911,2.4
+l1_histogram_bins,Y=X*eps,No,0.0,50,L1-hist-permutation-k6,1000,199,0.646,0.015122301412152848,1.9
+l1_histogram_bins,Diamond,No,0.0,50,L1-hist-permutation-k6,1000,199,0.266,0.013972973913952606,2.1
+l1_histogram_bins,sinusoidal,No,1.0,200,L1-hist-permutation-k6,1000,199,0.987,0.0035820385257559714,2.5
+l1_histogram_bins,sinusoidal,No,2.0,200,L1-hist-permutation-k6,1000,199,0.815,0.012279047194306243,2.6
+l1_histogram_bins,sinusoidal,No,3.0,200,L1-hist-permutation-k6,1000,199,0.724,0.014135911714495106,2.6
+l1_histogram_bins,sinusoidal,No,4.0,200,L1-hist-permutation-k6,1000,199,0.076,0.008379976133617566,2.5
+l1_histogram_bins,IndNorm,Yes,0.0,50,L1-hist-asymptotic-k8,1000,199,0.0,0.0,0.1
+l1_histogram_bins,4 Clouds,No,0.0,50,L1-hist-asymptotic-k8,1000,199,0.002,0.0014127986409959489,0.2
+l1_histogram_bins,W,No,0.0,50,L1-hist-asymptotic-k8,1000,199,0.474,0.01578999683343857,0.2
+l1_histogram_bins,Parabola,No,0.0,50,L1-hist-asymptotic-k8,1000,199,0.234,0.013388203763014663,0.2
+l1_histogram_bins,2 Parabolas,No,0.0,50,L1-hist-asymptotic-k8,1000,199,0.7,0.014491376746189439,0.2
+l1_histogram_bins,Circle,No,0.0,50,L1-hist-asymptotic-k8,1000,199,0.425,0.01563249820086348,0.2
+l1_histogram_bins,Y=X*eps,No,0.0,50,L1-hist-asymptotic-k8,1000,199,0.143,0.011070275515993266,0.2
+l1_histogram_bins,Diamond,No,0.0,50,L1-hist-asymptotic-k8,1000,199,0.02,0.004427188724235731,0.2
+l1_histogram_bins,sinusoidal,No,1.0,200,L1-hist-asymptotic-k8,1000,199,0.709,0.014363808687113596,0.2
+l1_histogram_bins,sinusoidal,No,2.0,200,L1-hist-asymptotic-k8,1000,199,0.366,0.01523299051401267,0.2
+l1_histogram_bins,sinusoidal,No,3.0,200,L1-hist-asymptotic-k8,1000,199,0.105,0.009694070352540258,0.3
+l1_histogram_bins,sinusoidal,No,4.0,200,L1-hist-asymptotic-k8,1000,199,0.095,0.00927227048785787,0.2
+l1_histogram_bins,IndNorm,Yes,0.0,50,L1-hist-permutation-k8,1000,199,0.043,0.006414904519944158,2.2
+l1_histogram_bins,4 Clouds,No,0.0,50,L1-hist-permutation-k8,1000,199,0.054,0.007147307185227175,2.1
+l1_histogram_bins,W,No,0.0,50,L1-hist-permutation-k8,1000,199,0.883,0.010164201887015036,2.4
+l1_histogram_bins,Parabola,No,0.0,50,L1-hist-permutation-k8,1000,199,0.718,0.014229406171727618,2.1
+l1_histogram_bins,2 Parabolas,No,0.0,50,L1-hist-permutation-k8,1000,199,0.978,0.004638534251247911,2.2
+l1_histogram_bins,Circle,No,0.0,50,L1-hist-permutation-k8,1000,199,0.923,0.008430361795320529,2.4
+l1_histogram_bins,Y=X*eps,No,0.0,50,L1-hist-permutation-k8,1000,199,0.616,0.015379986996093333,1.7
+l1_histogram_bins,Diamond,No,0.0,50,L1-hist-permutation-k8,1000,199,0.227,0.013246546719805883,2.0
+l1_histogram_bins,sinusoidal,No,1.0,200,L1-hist-permutation-k8,1000,199,0.965,0.005811626278418119,2.6
+l1_histogram_bins,sinusoidal,No,2.0,200,L1-hist-permutation-k8,1000,199,0.837,0.011680368144883107,2.7
+l1_histogram_bins,sinusoidal,No,3.0,200,L1-hist-permutation-k8,1000,199,0.481,0.01579996835439869,2.7
+l1_histogram_bins,sinusoidal,No,4.0,200,L1-hist-permutation-k8,1000,199,0.38,0.015349267083479915,2.6

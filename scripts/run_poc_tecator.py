@@ -21,7 +21,9 @@ Writes four CSV files in ``results/``:
                            shuffled, and a well-specified model simulated
                            on the real covariate;
 * ``poc_vectors.csv``      residuals against two principal components of
-                           the spectrum at once, ``dims = (2, 1)``.
+                           the spectrum at once, ``dims = (2, 1)``;
+* ``poc_histogram_bins.csv``  the 2010 L1 test with 2 to 8 bins per
+                           coordinate, to compare it at its best.
 
 Usage::
 
@@ -188,6 +190,25 @@ def battery(x, y, rng, n_perm: int, rng_hist=None) -> dict[str, float]:
     return out
 
 
+HIST_BINS = (2, 3, 4, 6, 8)
+
+
+def battery_histogram(x, y, rng, n_perm: int) -> dict[str, float]:
+    """Return the p-values of the 2010 L1 test for several partitions."""
+    out = {}
+    for bins in HIST_BINS:
+        out[f"L1-histogramme k={bins}"] = l1_partition_test(x, y, n_bins=bins)
+        out[f"L1-histogramme-permutation k={bins}"] = l1_partition_test(
+            x,
+            y,
+            n_bins=bins,
+            method="permutation",
+            n_permutations=n_perm,
+            random_state=rng,
+        )
+    return out
+
+
 TESTS = [
     "Pearson",
     "Spearman",
@@ -235,11 +256,14 @@ def run_task(task: dict) -> list[dict]:
             x, y = fat, residuals(simulated, fat)
         else:
             raise ValueError(task["kind"])
-        pvalues.append(battery(x, y, rng, task["n_perm"], rng_hist))
+        if task["experiment"] == "poc_histogram_bins":
+            pvalues.append(battery_histogram(x, y, rng, task["n_perm"]))
+        else:
+            pvalues.append(battery(x, y, rng, task["n_perm"], rng_hist))
     table = pd.DataFrame(pvalues)
     rows = []
-    for test in TESTS:
-        if test not in table:
+    for test in [*TESTS, *sorted(set(table) - set(TESTS))]:
+        if test not in table or test.startswith(("seconds", "T_n")):
             continue
         p = table[test].to_numpy()
         row = {
@@ -300,6 +324,13 @@ def build_tasks(scale: float, n_perm: int) -> list[dict]:
     add("poc_vectors", vector, "subsample", 100, 40, 99)
     add("poc_vectors", vector, "shuffled", 100, 40, 99)
 
+    # The 2010 test with other partitions (these tasks come last, so the
+    # seeds of the tasks above do not change).
+    for case in ("M1 : protéines ~ gras", "M3 : eau / (100 - gras) constant"):
+        add("poc_histogram_bins", case, "full", 215, 1, max(n_perm, 999))
+        for n in (100, 150):
+            add("poc_histogram_bins", case, "subsample", n, 200)
+
     seeds = np.random.SeedSequence(20261207).spawn(len(tasks))
     for task, seed in zip(tasks, seeds, strict=True):
         task["seed"] = int(seed.generate_state(1)[0])
@@ -315,9 +346,17 @@ def main() -> None:
     parser.add_argument("--n-permutations", type=int, default=199)
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--out", type=Path, default=Path("results"))
+    parser.add_argument(
+        "--only",
+        nargs="+",
+        metavar="EXPERIMENT",
+        help="run only these experiments (e.g. --only poc_models)",
+    )
     args = parser.parse_args()
 
     tasks = build_tasks(0.05 if args.quick else 1.0, args.n_permutations)
+    if args.only:
+        tasks = [t for t in tasks if t["experiment"] in args.only]
     args.out.mkdir(parents=True, exist_ok=True)
     start = time.perf_counter()
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
