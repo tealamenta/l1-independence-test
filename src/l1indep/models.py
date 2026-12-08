@@ -11,8 +11,8 @@ whose two columns are the two univariate blocks (``dims = (1, 1)``).
   Fan et al. (2017, footnote 1), which the paper follows: the latent
   variable ``x`` is drawn uniformly on ``[-1, 1]`` instead of being an
   even grid (``grid=True`` gives the original ``HHG`` design).
-* Two models with more than two coordinates, which go beyond the paper
-  (its simulations are all bivariate).
+* Three models with more than two coordinates, which go beyond the
+  paper (its simulations are all bivariate).
 
 The two GEV models of Table 1 are left out: neither the paper nor Fan et
 al. (2017) gives the parameters of the Weibull and Frechet variables.
@@ -353,3 +353,20 @@ def radial_noise(
     z = _rng(random_state).standard_normal((n, 3))
     radius = np.sqrt((z[:, 0] ** 2 + z[:, 1] ** 2) / 2.0)
     return np.column_stack([z[:, 0], z[:, 1], z[:, 2] * radius])
+
+
+def radial_noise_vector(
+    n: int,
+    random_state: int | np.random.Generator | None = None,
+    d: int = 2,
+) -> np.ndarray:
+    """Sample two vectors of dimension ``d``, the second scaled by ``|X|``.
+
+    ``X`` is standard normal in dimension ``d`` and
+    ``Y = eps * |X| / sqrt(d)`` with ``eps`` standard normal in dimension
+    ``d``: Y is uncorrelated with X but depends on its norm.  Returns an
+    array of shape ``(n, 2 d)``, to be used with ``dims = (d, d)``.
+    """
+    z = _rng(random_state).standard_normal((n, 2 * d))
+    radius = np.sqrt((z[:, :d] ** 2).sum(axis=1) / d)
+    return np.column_stack([z[:, :d], z[:, d:] * radius[:, None]])

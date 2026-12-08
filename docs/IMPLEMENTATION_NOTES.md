@@ -57,6 +57,37 @@ chaque observation est un pavé de cellules, on ajoute `±1` à ses `2^d` coins
 puis on prend les sommes cumulées le long de chaque axe. Le coût est
 proportionnel au nombre de cellules, `(2n)^d` au plus.
 
+### Au-delà de trois coordonnées : Monte-Carlo pour `V_n`
+
+La grille jointe devient trop grande dès `d = 3` et `n > 130`. L'option
+`integration="monte_carlo"` (ajout, hors article) s'en passe :
+
+* **`V_n`.** Sur le pavé `C`, `f_n` et `g = Π_l f_{n,l}` sont deux densités
+  d'intégrale 1, donc `V_n = 2 E[(1 − g(Y)/f_n(Y))₊]` pour `Y` tiré selon
+  `f_n`, c'est-à-dire une observation plus un décalage uniforme dans sa
+  fenêtre. Le terme est borné entre 0 et 1 et le rapport `g/f_n` ne
+  demande que des comptages : `Π_l c_l / (n^{p-1} c)`. Les mêmes décalages
+  sont appliqués à chaque observation (échantillonnage stratifié), 1000
+  par défaut, et l'erreur-type qui en résulte sur `T_n` est renvoyée
+  (`mc_standard_error`, de l'ordre de 0,03 à 0,04 pour `n` entre 60 et
+  80).
+* **`a_n` reste exact.** `L̂_n` ne dépend du point que par le nombre de
+  fenêtres de chaque bloc qui le contiennent. Pour chaque bloc, le volume
+  de la région où ce nombre vaut `k` se lit sur la grille du bloc seul
+  (`(2n)^{d_l}` cellules), et `a_n` est une somme finie sur les
+  combinaisons de comptages. Quand ces combinaisons dépassent deux
+  millions (quatre blocs ou plus), la somme est elle-même estimée par
+  tirages, avec une densité produit proportionnelle à `Π_l √v̂_l` : le
+  terme à moyenner est entre 0 et 1 et varie peu.
+* **Permutation.** Les mêmes décalages servent pour l'échantillon observé
+  et pour chaque échantillon permuté.
+* **Limite.** Chaque bloc doit avoir au plus 3 coordonnées (sa propre
+  grille doit tenir en mémoire).
+
+`tests/test_monte_carlo.py` vérifie que `a_n` coïncide avec le calcul sur
+grille, et que `T_n` s'en écarte de moins de 4 erreurs-types, pour
+`dims = (1, 1)`, `(2, 1)` et `(1, 1, 1)`.
+
 Contrôles (dans `tests/test_core.py`) :
 
 * `test_exact_integrals_match_brute_force_grid` recalcule `V_n` et `a_n`
@@ -97,7 +128,9 @@ Contrôles (dans `tests/test_variance.py`) :
    `Π_k [min X_k - h_k/2, max X_k + h_k/2]`, celui du code. Sur ce pavé,
    `∫ f_{n,l} = 1` exactement et `V_n(C) = V_n`.
 2. **Intégration.** Les auteurs intègrent numériquement (algorithme `suave`
-   du paquet R `cubature`, code R non publié). Ici l'intégrale est exacte.
+   du paquet R `cubature`, code R non publié). Ici l'intégrale est exacte,
+   ou estimée par Monte-Carlo avec son erreur-type au-delà de trois
+   coordonnées (section 2).
 3. **Fenêtre par défaut.** `h_k = c · s_k · n^{-1/(3d+1)}` avec `s_k`
    l'écart-type empirique et `c = 1` : le taux vérifie les conditions du
    Théorème 3.1 (Remarque 3.1 : tout taux `n^{-ϑ}` avec `0 < ϑ < 1/(3d)`),
@@ -213,7 +246,8 @@ joint est recalculé pour chaque permutation.
   Weibull et de Fréchet, absents aussi du paquet R `IndependenceTests`.
   Les deux textes diffèrent en outre sur le bruit du second modèle
   (`N(0, 2²)` chez Fan et al.).
-* Au-delà de l'article, deux modèles à trois coordonnées :
+* Au-delà de l'article, `radial_noise_vector` (`dims = (d, d)`) et deux
+  modèles à trois coordonnées :
   `radial_noise` (`dims = (2, 1)`) et `pairwise_independent_triple`
   (`dims = (1, 1, 1)`, variables indépendantes deux à deux mais pas
   mutuellement).

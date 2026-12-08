@@ -26,12 +26,12 @@ Les numéros de théorèmes et de sections sont ceux de la version finale
 |---|---|
 | Statistique `V_n`, centrage `a_n`, variance `σ²`, `T_n`, règle de rejet (Sections 2-3) | Implémentés, formule par formule |
 | Noyau uniforme, une fenêtre par coordonnée, ensemble `C` (Section 6, Remarque 2.1) | Identiques |
-| Intégration | Exacte ici ; numérique (`suave`) dans l'article |
+| Intégration | Exacte ici jusqu'à 2 ou 3 coordonnées, par Monte-Carlo au-delà (avec erreur-type) ; numérique (`suave`) dans l'article |
 | Choix de fenêtre par la méthode combinatoire de Devroye et Lugosi (Section 5) | Implémenté (`select_bandwidths_combinatorial`) ; l'article ne donne ni les fenêtres candidates ni la taille du sous-échantillon, qui sont des choix faits ici |
 | Fenêtre par défaut | Règle `c · s_k · n^{-1/(3d+1)}`, `c = 1` (choix fait ici) |
 | Critère leave-one-out | Annexe : celui du preprint de 2021 (arXiv v1-v2), abandonné dans la version publiée ; gardé pour montrer pourquoi |
 | Tableau 1 | 15 lignes sur 19 (sans les modèles GEV, dont les paramètres ne sont pas publiés) ; 3 des 8 concurrents |
-| Calibration par permutation, cas à trois coordonnées | Ajouts, hors article |
+| Calibration par permutation, cas à trois, quatre et six coordonnées | Ajouts, hors article |
 
 ## Ce que contient le dépôt
 
@@ -43,7 +43,7 @@ src/l1indep/
   bandwidth.py     annexe : critère leave-one-out du preprint de 2021
   models.py        modèles de simulation : Section 6, exemples de Heller et al., cas vectoriels
   competitors.py   tests de référence : distance covariance, HSIC, HHG, L1 sur histogramme (2010)
-tests/             84 tests (formules, intégration exacte, invariances, niveau)
+tests/             90 tests (formules, intégration exacte, invariances, niveau)
 scripts/           étude de Monte-Carlo et preuve de concept sur données réelles
 results/           résultats CSV
 data/              jeux de données Tecator (avec sa note de permission) et Engel
@@ -101,8 +101,13 @@ mutuelle de trois variables.
 * **Ajout :** une calibration par permutation de la même statistique, de
   niveau exact, pour juger la calibration asymptotique. Seul l'estimateur
   joint est recalculé à chaque permutation.
-* **Limite :** la grille a `(2n)^d` cellules. Le calcul est immédiat en
-  dimension 2 ; en dimension 3 il faut `n ≤ 130` environ.
+* **Au-delà de trois coordonnées : intégration par Monte-Carlo.** La
+  grille a `(2n)^d` cellules : le calcul exact est immédiat en dimension 2
+  et demande `n ≤ 130` environ en dimension 3. Avec
+  `integration="monte_carlo"`, `V_n` est estimé par tirages dans `f_n`
+  (`V_n = 2 E[(1 − g/f_n)₊]`, terme borné), `a_n` reste exact, et
+  l'erreur-type de `T_n` est renvoyée. Limite restante : chaque bloc doit
+  avoir au plus 3 coordonnées.
 
 ## Résultats principaux
 
@@ -215,6 +220,14 @@ Même protocole (n = 50, 1000 répétitions), fenêtre choisie sur chaque
   `c = 1` ne rejette jamais à n = 100 ; avec `c = 2` ou par permutation, le
   test détecte une dépendance mutuelle entre trois variables indépendantes
   deux à deux (puissance 0,96 à 0,99).
+* **Avec quatre et six coordonnées** (deux vecteurs de dimension 2 ou 3,
+  n = 100, intégration par Monte-Carlo), le test L1 par permutation
+  détecte une dépendance radiale dans 91 à 100 % des cas, comme HSIC
+  (99,5 %) et mieux que la distance covariance (78 %), pour un niveau de
+  4,5 à 9 % (200 répétitions). La règle asymptotique tient encore avec
+  quatre coordonnées et `c = 3` (niveau 0,5 %, puissance 97 %), mais ne
+  rejette plus jamais avec six : `T_n` vaut −4,4 en moyenne sous
+  l'indépendance. Un test par permutation coûte alors 2 à 5 secondes.
 
 ![Convergence de T_n](figures/convergence.png)
 

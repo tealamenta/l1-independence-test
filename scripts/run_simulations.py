@@ -93,6 +93,22 @@ GENERATORS = {
         lambda n, a, rng: models.independent_normal(n, rng, d=3),
     ),
     "radial (2,1)": ((2, 1), lambda n, a, rng: models.radial_noise(n, rng)),
+    "IndNorm (2,2)": (
+        (2, 2),
+        lambda n, a, rng: models.independent_normal(n, rng, d=4),
+    ),
+    "radial (2,2)": (
+        (2, 2),
+        lambda n, a, rng: models.radial_noise_vector(n, rng, d=2),
+    ),
+    "IndNorm (3,3)": (
+        (3, 3),
+        lambda n, a, rng: models.independent_normal(n, rng, d=6),
+    ),
+    "radial (3,3)": (
+        (3, 3),
+        lambda n, a, rng: models.radial_noise_vector(n, rng, d=3),
+    ),
     "IndNorm (1,1,1)": (
         (1, 1, 1),
         lambda n, a, rng: models.independent_normal(n, rng, d=3),
@@ -158,6 +174,22 @@ def decide(method: str, x: np.ndarray, dims, rng, n_perm: int) -> tuple:
             h, fallback = rule_bandwidths(x), True
         t = l1_components(x, dims, h).statistic
         return t > Z_ALPHA, t, fallback
+    if method.startswith("L1-mc-"):
+        # "L1-mc-asymptotic-c3.0" or "L1-mc-permutation-c2.0": V_n by
+        # Monte Carlo, for samples whose joint grid would be too large.
+        kind, _, c = method.removeprefix("L1-mc-").partition("-c")
+        result = l1_independence_test(
+            x,
+            dims,
+            alpha=ALPHA,
+            method=kind,
+            bandwidths=rule_bandwidths(x, float(c)),
+            n_permutations=n_perm,
+            random_state=rng,
+            integration="monte_carlo",
+            n_draws=200,
+        )
+        return result.reject, result.statistic, False
     if method.startswith("L1-permutation"):
         suffix = method.removeprefix("L1-permutation")
         c = float(suffix.removeprefix("-c")) if suffix else 1.0
@@ -369,6 +401,21 @@ def build_tasks(scale: float, n_perm: int) -> list[dict]:
     add("combinatorial", "4 Clouds (shared noise)", "No", 0, 50, method, 1000)
     for rho in (0.2, 0.4, 0.6):
         add("combinatorial", "gaussian", "No", rho, 100, method, 1000)
+
+    # Four and six coordinates, out of reach of the exact grid: V_n is
+    # integrated by Monte Carlo.
+    high = {
+        "IndNorm (2,2)": "Yes",
+        "radial (2,2)": "No",
+        "IndNorm (3,3)": "Yes",
+        "radial (3,3)": "No",
+    }
+    for model, indep in high.items():
+        for method in ["L1-mc-asymptotic-c3.0", "dCov", "HSIC"]:
+            add("dimension", model, indep, 0, 100, method, 200, 99)
+        for c in (2.0, 3.0):
+            method = f"L1-mc-permutation-c{c}"
+            add("dimension", model, indep, 0, 100, method, 200, 99)
 
     seeds = np.random.SeedSequence(20261204).spawn(len(tasks))
     for task, seed in zip(tasks, seeds, strict=True):
